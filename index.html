@@ -411,6 +411,55 @@ footer{background:#0d1525;border-top:1px solid rgba(206,169,74,.25);padding:36px
 #lbImgEl{width:auto!important;max-width:100%;height:auto!important;max-height:64vh;object-fit:contain!important;margin:0 auto}
 @media(max-width:768px){#lbImg,#lbImgEl{max-height:50vh!important}#lbImg{min-height:160px}#lbPrev,#lbNext{top:auto!important;bottom:16px;transform:none!important}}
 </style>
+<style id="tema-claro">
+/* ===== Tema claro nas seções de conteúdo ===== */
+#servicos,#paraquem,#portfolio,#clientes,#sobre,#faq{
+  --white:#0d1525;--text:#1b2433;--body:#4a5567;
+  --bege:#ffffff;--bege2:#f7f4ee;--bege3:#e7e1d4;--navy2:#f2eee5;
+  --gold:#a8822a;--orange:#a8822a;--orange2:#8a6a1f;
+  --border:rgba(13,21,37,.09);--border2:rgba(168,130,42,.55);
+  color:var(--text)
+}
+#servicos{background:#f7f4ee!important;border-color:rgba(13,21,37,.06)!important}
+#paraquem{background:#ffffff!important}
+#portfolio{background:#f7f4ee!important;border-color:rgba(13,21,37,.06)!important}
+#clientes{background:#ffffff!important}
+#sobre{background:#f7f4ee!important}
+#faq{background:#ffffff!important}
+
+/* textos que eram cinza-claro fixo */
+#servicos .srv-card p,#paraquem .pq-bottom p,#portfolio .port-body p,#sobre .sobre-text p,
+#faq .faq-a-inner,#servicos .s-lead,#paraquem .s-lead,#portfolio .s-lead,#clientes .s-lead,#faq .s-lead,#sobre .s-lead{color:#4a5567!important}
+#sobre .sobre-nome{color:#1b2433!important}
+#sobre .sobre-text strong{color:#0d1525!important}
+#faq .faq-q{color:#0d1525!important}
+#faq .faq-a-inner{border-top-color:rgba(13,21,37,.07)!important}
+
+/* cartões: brancos com sombra suave */
+#servicos .srv-card,#portfolio .port-card,#faq .faq-item,#paraquem .pq-card{
+  background:#fff;border-color:rgba(13,21,37,.08)!important;box-shadow:0 1px 2px rgba(13,21,37,.04),0 6px 20px rgba(13,21,37,.05)}
+#servicos .srv-card:hover,#portfolio .port-card:hover,#paraquem .pq-card:hover{
+  border-color:rgba(168,130,42,.45)!important;box-shadow:0 10px 32px rgba(13,21,37,.10)}
+#servicos .srv-tag,#portfolio .port-disc{background:#f7f4ee;border-color:#e7e1d4;color:#1b2433}
+#paraquem .pq-top{background:#0d1525}
+#paraquem .pq-top h3{color:#fff!important}
+#paraquem .pq-bottom{background:#fff}
+#portfolio .port-thumb{background:#e9e4d8}
+#portfolio .port-placeholder{background:#fff;border-color:rgba(168,130,42,.35)}
+#portfolio .btn-navy{background:#0d1525;color:#fff;border-color:#0d1525}
+#portfolio .btn-navy:hover{background:#1e2d45;color:#fff}
+#clientes .logos-grid{background:rgba(13,21,37,.07);border-color:rgba(13,21,37,.08)}
+#clientes .logo-slot{background:#fff}
+#clientes .logo-slot:hover{background:#f7f4ee}
+#sobre .sobre-photo{box-shadow:0 16px 40px rgba(13,21,37,.18)}
+#portfolio .port-thumb img{opacity:1!important}
+#portfolio .port-badge{color:#e2c06a!important;background:rgba(13,21,37,.88)!important;border-color:rgba(206,169,74,.4)!important}
+#portfolio .port-3d span{background:rgba(13,21,37,.85)!important;color:#e2c06a!important;border-color:rgba(206,169,74,.4)!important}
+#sobre .norma{background:rgba(168,130,42,.08);border-color:rgba(168,130,42,.35);color:#8a6a1f}
+.srv-more{color:#a8822a}
+/* botão dourado com texto escuro: mais contraste */
+.btn-orange{color:#0d1525!important}
+</style>
 </head>
 <body>
 
@@ -751,7 +800,7 @@ footer{background:#0d1525;border-top:1px solid rgba(206,169,74,.25);padding:36px
 
 <script>
 // ── DADOS DOS PROJETOS ────────────────────────────────────────────────────────
-const projetos = [
+const projetos = [ { nome: 'Projeto Farol', loc: 'Itatiba, SP', desc: 'Residência com projeto hidrossanitário completo em BIM — água fria e quente com aquecimento solar, boiler e anel de recirculação, esgoto e ventilação, drenagem pluvial com cisterna enterrada e reúso de água da chuva para irrigação.', discs: ['Água fria','Água quente solar','Boiler','Recirculação','Esgoto','Pluvial','Reúso de água'], imgs: ['images/farol-itatiba-modelo-bim-edificacao.jpg','images/farol-itatiba-hidrossanitario-bim-visao-geral.jpg','images/farol-itatiba-aquecimento-solar-reservatorios.jpg','images/farol-itatiba-casa-de-maquinas-boiler.jpg','images/farol-itatiba-coletores-solares.jpg','images/farol-itatiba-banheiro-isometrico.jpg','images/farol-itatiba-drenagem-pluvial.jpg'] }, 
   {
     nome: 'Residência AS',
     loc: 'Ipirá, BA',
