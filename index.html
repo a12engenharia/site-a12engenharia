@@ -403,6 +403,14 @@ footer{background:#0d1525;border-top:1px solid rgba(206,169,74,.25);padding:36px
 @media(max-width:768px){.faq-q{font-size:15px;padding:18px 20px}.faq-a-inner{padding:0 20px 18px}}
 .srv-more{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:var(--gold);text-decoration:none}.srv-more:hover{text-decoration:underline}
 </style>
+<style id="lb-fix">
+#lightbox{overflow-y:auto;padding:72px 0 32px;align-items:flex-start!important}
+#lightbox>div{margin:auto!important}
+#lbClose,#lbPrev,#lbNext{position:fixed!important}
+#lbImg{height:auto!important;min-height:200px;max-height:64vh;background:transparent!important}
+#lbImgEl{width:auto!important;max-width:100%;height:auto!important;max-height:64vh;object-fit:contain!important;margin:0 auto}
+@media(max-width:768px){#lbImg,#lbImgEl{max-height:50vh!important}#lbImg{min-height:160px}#lbPrev,#lbNext{top:auto!important;bottom:16px;transform:none!important}}
+</style>
 </head>
 <body>
 
