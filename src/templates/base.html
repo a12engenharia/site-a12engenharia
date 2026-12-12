@@ -71,12 +71,13 @@
         <img src="/assets/logo-a12-branco.png" alt="A12 Engenharia" width="219" height="120" loading="lazy">
         <p style="color:#aab5c6;max-width:300px">Projetos elétrico, hidrossanitário e estrutural em BIM para arquitetos, construtoras e incorporadoras de todo o Brasil.</p>
       </div>
-      <div><h4>Serviços</h4><ul>{% for s in servicos %}<li><a href="/{{ s.slug }}">{{ s.nome }}</a></li>{% endfor %}</ul></div>
-      <div><h4>Empresa</h4><ul><li><a href="/sobre">Sobre a A12</a></li><li><a href="/portfolio">Portfólio</a></li><li><a href="/modelos-3d">Modelos 3D</a></li><li><a href="/artigos">Artigos</a></li><li><a href="/faq">Perguntas frequentes</a></li><li><a href="/contato">Contato</a></li><li><a href="/privacidade">Política de privacidade</a></li></ul></div>
-      <div><h4>Contato</h4><ul>
+      <div><p class="tit">Serviços</p><ul>{% for s in servicos %}<li><a href="/{{ s.slug }}">{{ s.nome }}</a></li>{% endfor %}</ul></div>
+      <div><p class="tit">Empresa</p><ul><li><a href="/sobre">Sobre a A12</a></li><li><a href="/portfolio">Portfólio</a></li><li><a href="/modelos-3d">Modelos 3D</a></li><li><a href="/artigos">Artigos</a></li><li><a href="/faq">Perguntas frequentes</a></li><li><a href="/contato">Contato</a></li><li><a href="/privacidade">Política de privacidade</a></li></ul></div>
+      <div><p class="tit">Contato</p><ul>
         <li><a href="{{ wpp }}" target="_blank" rel="noopener">{{ empresa.telefone }}</a></li>
         <li><a href="mailto:{{ empresa.email }}">{{ empresa.email }}</a></li>
         {% for h in empresa.horario %}<li>{{ h }}</li>{% endfor %}
+        <li><a href="{{ google.avaliar }}" target="_blank" rel="noopener">Avalie a A12 no Google</a></li>
         {% for n,u in empresa.redes %}<li><a href="{{ u }}" target="_blank" rel="noopener">{{ n }}</a></li>{% endfor %}
       </ul></div>
     </div>
@@ -118,6 +119,7 @@ document.querySelectorAll('.viewer button[data-embed]').forEach(function(b){
   document.addEventListener('keydown',function(e){if(!lb.classList.contains('aberto'))return;if(e.key==='Escape')fecha();if(e.key==='ArrowLeft')lb.querySelector('.ant').click();if(e.key==='ArrowRight')lb.querySelector('.prox').click()});
 })();
 // Filtros do portfólio
+(function(){var q=new URLSearchParams(location.search).get('filtro');if(q){var b=document.querySelector('.filtros button[data-filtro="'+q+'"]');if(b)setTimeout(function(){b.click()},0)}})();
 document.querySelectorAll('.filtros button').forEach(function(b){
   b.addEventListener('click',function(){
     document.querySelectorAll('.filtros button').forEach(function(x){x.classList.remove('ativo')});b.classList.add('ativo');

@@ -3,11 +3,13 @@
 {{ m.cabeca([('Portfólio',None)], 'Projetos entregues', 'Residências de alto padrão, condomínios e projetos comerciais em vários estados do Brasil, todos desenvolvidos em BIM.', 'Portfólio') }}
 <section class="secao">
   <div class="wrap">
+    <h2 class="sr">Lista de projetos</h2>
     <div class="filtros" role="group" aria-label="Filtrar projetos">
       <button class="ativo" data-filtro="todos">Todos</button>
       <button data-filtro="eletrico">Elétrico</button>
       <button data-filtro="hidrossanitario">Hidrossanitário</button>
       <button data-filtro="estrutural">Estrutural</button>
+      <button data-filtro="piscina">Piscinas</button>
       <button data-filtro="3d">Com modelo 3D</button>
     </div>
     <div class="grade g3">{% for p in projetos %}{{ m.cartao_projeto(p, nomes_disc) }}{% endfor %}</div>

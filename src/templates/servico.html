@@ -12,8 +12,8 @@
       {% if s.destaque %}
       <h2>{{ s.destaque.titulo }}</h2>
       <p>{{ s.destaque.texto }}</p>
-      <div class="galeria" style="margin-bottom:12px">{% for f,alt,cap in s.destaque.imgs %}<a href="/images/{{ f }}"><img src="/images/{{ f }}" alt="{{ alt }}" loading="lazy"></a>{% endfor %}</div>
-      <p><a class="link-seta" href="/portfolio/projeto-farol-itatiba-sp">Ver o projeto completo →</a></p>
+      <div class="galeria" style="margin-bottom:12px">{% for f,alt,cap in s.destaque.imgs %}<a href="/images/{{ f }}"><img src="{{ ('/images/' ~ f)|mini }}" alt="{{ alt }}" loading="lazy"></a>{% endfor %}</div>
+      <p><a class="link-seta" href="{{ s.destaque.link or '/portfolio/projeto-farol-itatiba-sp' }}">{{ 'Ver projetos com piscina →' if s.destaque.link else 'Ver o projeto completo →' }}</a></p>
       {% endif %}
 
       {% if s.modelo %}

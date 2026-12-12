@@ -46,7 +46,7 @@
 
 <section class="secao cinza">
   <div class="wrap">
-    <div class="cabeca-secao centro"><span class="olho">Depoimentos</span><h2>O que dizem nossos clientes</h2></div>
+    <div class="cabeca-secao centro"><span class="olho">Depoimentos</span><h2>O que dizem nossos clientes</h2><div style="margin-top:20px">{{ m.selo_google() }}</div></div>
     <div class="grade g2">{% for d in depoimentos %}{{ m.depoimento(d) }}{% endfor %}</div>
   </div>
 </section>

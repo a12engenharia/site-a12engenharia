@@ -5,7 +5,7 @@
   <div class="wrap lateral">
     <div>
       {% if p.imgs %}
-      <div class="galeria">{% for i in p.imgs %}<a href="{{ i }}"><img src="{{ i }}" alt="{{ p.nome }}, imagem {{ loop.index }}" loading="{{ 'eager' if loop.first else 'lazy' }}"></a>{% endfor %}</div>
+      <div class="galeria">{% for i in p.imgs %}<a href="{{ i }}"><img src="{{ i|mini }}" alt="{{ p.nome }}, imagem {{ loop.index }}" loading="{{ 'eager' if loop.first else 'lazy' }}"></a>{% endfor %}</div>
       <p class="nota-3d">Clique nas imagens para ampliar.</p>
       {% endif %}
       {% if p.modelo %}

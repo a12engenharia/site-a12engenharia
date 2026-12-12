@@ -88,6 +88,7 @@ def _disciplinas(discs):
     if any(k in d for k in ["elétric", "vdi", "cftv", "sonoriza"]): out.append("eletrico")
     if any(k in d for k in ["água", "esgoto", "pluvial", "piscina", "hidro", "reúso", "solar", "boiler"]): out.append("hidrossanitario")
     if any(k in d for k in ["estrutural", "fundaç"]): out.append("estrutural")
+    if any(k in d for k in ["piscina", "hidromassagem"]): out.append("piscina")
     if any(k in d for k in ["hvac", "a/c"]): out.append("climatizacao")
     return out
 
@@ -121,6 +122,7 @@ ICONES = {
     "climatizacao": '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>',
     "bim": '<path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
     "check": '<path d="M20 6 9 17l-5-5"/>',
+    "piscina": '<path d="M2 18c1.7 0 1.7-1.5 3.3-1.5S7 18 8.7 18s1.6-1.5 3.3-1.5 1.7 1.5 3.3 1.5 1.7-1.5 3.4-1.5S20.3 18 22 18"/><path d="M2 22c1.7 0 1.7-1.5 3.3-1.5S7 22 8.7 22s1.6-1.5 3.3-1.5 1.7 1.5 3.3 1.5 1.7-1.5 3.4-1.5S20.3 22 22 22"/><path d="M8 14V4a2 2 0 0 1 4 0M16 14V4a2 2 0 0 0-4 0M8 8h8M8 12h8"/>',
     "pdf": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
     "lista": '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
     "memorial": '<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/>',
@@ -143,7 +145,44 @@ def carregar_servicos():
                   "resumo": resumo, "principal": s["slug"] in ("projeto-eletrico", "projeto-hidrossanitario", "projeto-estrutural")})
         if s["slug"] == "projeto-ar-condicionado":
             s["nome"] = "Projeto de Climatização"
+    base.insert(3, PISCINA)
     return base
+
+PISCINA = {
+    "slug": "projeto-de-piscinas", "nome": "Projeto de Piscinas", "icone": "piscina", "disc": "piscina",
+    "principal": False, "modelo": MODELOS["casa-cc"],
+    "title": "Projeto de Piscinas: Hidráulica e Elétrica para Piscina Convencional e Borda Infinita | A12 Engenharia",
+    "desc": "Projeto hidráulico e elétrico de piscinas convencionais e com borda infinita, com aquecimento e hidromassagem, modelado em BIM e compatibilizado com a estrutura e a casa.",
+    "h1": "Projeto hidráulico e elétrico de piscinas",
+    "resumo": "Hidráulica e elétrica de piscinas convencionais e com borda infinita, com aquecimento e hidromassagem.",
+    "intro": "Projetamos as instalações hidráulicas e elétricas de piscinas convencionais e com borda infinita, modeladas em BIM junto com a estrutura e as instalações da casa. Assim, tubulações, casa de máquinas e caminhos elétricos já nascem compatibilizados.",
+    "inclui": [
+        "Piscinas convencionais e com borda infinita",
+        "Sistema de filtragem e recirculação, com casa de máquinas",
+        "Aquecimento solar ou elétrico",
+        "Hidromassagem",
+        "Instalações elétricas da piscina e da casa de máquinas",
+        "Compatibilização com a estrutura e com o projeto hidrossanitário da casa",
+        "Lista de materiais, memorial descritivo e entrega em PDF e IFC",
+    ],
+    "normas": "Projeto desenvolvido conforme as normas ABNT aplicáveis, como a NBR 10339 (piscinas) e os requisitos da NBR 5410 para instalações elétricas em locais com piscina.",
+    "destaque": {
+        "titulo": "Projetos de piscina entregues",
+        "texto": "Piscina de concreto armado com hidráulica completa em Ubatuba/SP, e piscina aquecida com hidromassagem em Paraibuna/SP, ambas desenvolvidas em BIM junto com as demais disciplinas da casa.",
+        "imgs": [
+            ("projeto-ht-10.jpg", "Piscina de concreto armado com instalações hidráulicas, Residência HT em Ubatuba/SP", "Residência HT, Ubatuba/SP"),
+            ("projeto-cc-11.jpg", "Piscina aquecida com hidromassagem, Residência CC em Paraibuna/SP", "Residência CC, Paraibuna/SP"),
+            ("projeto-ht-7.jpg", "Vista superior da piscina e da casa de máquinas, Residência HT", "Vista superior, Residência HT"),
+        ],
+        "link": "/portfolio?filtro=piscina",
+    },
+}
+
+GOOGLE = {
+    "nota": "5,0", "total": 6,
+    "perfil": "https://share.google/GNgL5Ev5pdwYfVcCN",
+    "avaliar": "https://search.google.com/local/writereview?placeid=ChIJS6fyszpLzJQRoQYRsRWKuTE",
+}
 
 PROCESSO = [
     ("Briefing", "Você envia o projeto arquitetônico e as informações da obra pelo site, WhatsApp ou e-mail."),

@@ -3,7 +3,7 @@
 {% macro viewer(m, legenda=True) %}
 <div class="viewer">
   <img src="{{ m.thumb }}" alt="Modelo 3D: {{ m.nome }}, {{ m.local }}" loading="lazy">
-  <button type="button" data-embed="{{ m.embed }}" data-titulo="Modelo 3D: {{ m.nome }}" aria-label="Abrir modelo 3D de {{ m.nome }}">
+  <button type="button" data-embed="{{ m.embed }}" data-titulo="Modelo 3D: {{ m.nome }}">
     <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
     <span>Explorar em 3D</span>
     {% if legenda %}<span class="legenda"><strong>{{ m.nome }}</strong><span>{{ m.local }}</span></span>{% endif %}
@@ -13,7 +13,7 @@
 
 {% macro cartao_projeto(p, nomes_disc) %}
 <a class="proj" href="/portfolio/{{ p.slug }}" data-disc="{{ p.disciplinas|join(' ') }}{% if p.modelo %} 3d{% endif %}">
-  <div class="capa"><img src="{{ p.capa }}" alt="{{ p.nome }}, {{ p.local }}" loading="lazy">{% if p.modelo %}<span class="selo-3d">3D</span>{% endif %}</div>
+  <div class="capa"><img src="{{ p.capa|mini }}" alt="{{ p.nome }}, {{ p.local }}" loading="lazy" width="720" height="405">{% if p.modelo %}<span class="selo-3d">3D</span>{% endif %}</div>
   <div class="corpo">
     <span class="local">{{ p.local }}</span>
     <h3>{{ p.nome }}</h3>
@@ -35,6 +35,7 @@
 <figure class="depo">
   <div class="estrelas" aria-label="5 estrelas">★★★★★</div>
   <blockquote>“{{ d.texto }}”</blockquote>
+  <span class="fonte">Avaliação no Google</span>
   <figcaption class="autor"><span class="av">{% if d.foto %}<img src="{{ d.foto }}" alt="" loading="lazy">{% else %}{{ d.nome[0] }}{% endif %}</span><span><strong>{{ d.nome }}</strong><span>{{ d.quem }}</span></span></figcaption>
 </figure>
 {% endmacro %}
@@ -48,4 +49,10 @@
     {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
   </div>
 </section>
+{% endmacro %}
+
+{% macro selo_google() %}
+<a class="selo-google" href="{{ google.perfil }}" target="_blank" rel="noopener">
+  <span class="g">G</span><strong>{{ google.nota }}</strong><span class="est">★★★★★</span><span class="qtd">{{ google.total }} avaliações no Google</span>
+</a>
 {% endmacro %}

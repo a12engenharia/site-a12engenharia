@@ -10,8 +10,15 @@ import conteudo as C
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 env = Environment(loader=FileSystemLoader(os.path.join(RAIZ, "src", "templates")), autoescape=True)
+
+def mini(caminho):
+    """Usa a versão leve da imagem (images/mini) quando ela existe."""
+    if caminho.startswith("/images/") and os.path.exists(os.path.join(RAIZ, "images", "mini", caminho[8:])):
+        return "/images/mini/" + caminho[8:]
+    return caminho
+env.filters["mini"] = mini
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
-NOMES_DISC = {"eletrico": "Elétrico", "hidrossanitario": "Hidrossanitário", "estrutural": "Estrutural", "climatizacao": "Climatização"}
+NOMES_DISC = {"eletrico": "Elétrico", "hidrossanitario": "Hidrossanitário", "estrutural": "Estrutural", "piscina": "Piscina", "climatizacao": "Climatização"}
 
 servicos = C.carregar_servicos()
 projetos = C.carregar_projetos()
@@ -37,7 +44,7 @@ def ler_artigos():
 
 artigos = ler_artigos()
 
-comum = dict(entregaveis=C.ENTREGAVEIS, base=C.BASE, empresa=C.EMPRESA, wpp=C.WPP, servicos=servicos, icones=C.ICONES, nomes_disc=NOMES_DISC,
+comum = dict(google=C.GOOGLE, entregaveis=C.ENTREGAVEIS, base=C.BASE, empresa=C.EMPRESA, wpp=C.WPP, servicos=servicos, icones=C.ICONES, nomes_disc=NOMES_DISC,
              ano=hoje.year, versao=hoje.strftime("%Y%m%d"), jsonld=[])
 
 ORG = {"@context": "https://schema.org", "@type": ["ProfessionalService", "LocalBusiness"], "@id": C.BASE + "/#empresa",

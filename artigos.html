@@ -32,7 +32,7 @@
       <li><a href="/" >Início</a></li>
       <li><a href="/sobre" >Sobre</a></li>
       <li><a href="/servicos" >Serviços<span class="seta-menu">▼</span></a>
-        <ul class="sub"><li><a href="/projeto-eletrico">Projeto Elétrico</a></li><li><a href="/projeto-hidrossanitario">Projeto Hidrossanitário</a></li><li><a href="/projeto-estrutural">Projeto Estrutural</a></li><li><a href="/projeto-de-gas">Projeto de Gás</a></li><li><a href="/projeto-ar-condicionado">Projeto de Climatização</a></li></ul></li>
+        <ul class="sub"><li><a href="/projeto-eletrico">Projeto Elétrico</a></li><li><a href="/projeto-hidrossanitario">Projeto Hidrossanitário</a></li><li><a href="/projeto-estrutural">Projeto Estrutural</a></li><li><a href="/projeto-de-piscinas">Projeto de Piscinas</a></li><li><a href="/projeto-de-gas">Projeto de Gás</a></li><li><a href="/projeto-ar-condicionado">Projeto de Climatização</a></li></ul></li>
       <li><a href="/portfolio" >Portfólio<span class="seta-menu">▼</span></a>
         <ul class="sub"><li><a href="/portfolio">Projetos entregues</a></li><li><a href="/modelos-3d">Modelos 3D</a></li></ul></li>
       <li><a href="/artigos" class="ativo">Artigos</a></li>
@@ -95,12 +95,13 @@
         <img src="/assets/logo-a12-branco.png" alt="A12 Engenharia" width="219" height="120" loading="lazy">
         <p style="color:#aab5c6;max-width:300px">Projetos elétrico, hidrossanitário e estrutural em BIM para arquitetos, construtoras e incorporadoras de todo o Brasil.</p>
       </div>
-      <div><h4>Serviços</h4><ul><li><a href="/projeto-eletrico">Projeto Elétrico</a></li><li><a href="/projeto-hidrossanitario">Projeto Hidrossanitário</a></li><li><a href="/projeto-estrutural">Projeto Estrutural</a></li><li><a href="/projeto-de-gas">Projeto de Gás</a></li><li><a href="/projeto-ar-condicionado">Projeto de Climatização</a></li></ul></div>
-      <div><h4>Empresa</h4><ul><li><a href="/sobre">Sobre a A12</a></li><li><a href="/portfolio">Portfólio</a></li><li><a href="/modelos-3d">Modelos 3D</a></li><li><a href="/artigos">Artigos</a></li><li><a href="/faq">Perguntas frequentes</a></li><li><a href="/contato">Contato</a></li><li><a href="/privacidade">Política de privacidade</a></li></ul></div>
-      <div><h4>Contato</h4><ul>
+      <div><p class="tit">Serviços</p><ul><li><a href="/projeto-eletrico">Projeto Elétrico</a></li><li><a href="/projeto-hidrossanitario">Projeto Hidrossanitário</a></li><li><a href="/projeto-estrutural">Projeto Estrutural</a></li><li><a href="/projeto-de-piscinas">Projeto de Piscinas</a></li><li><a href="/projeto-de-gas">Projeto de Gás</a></li><li><a href="/projeto-ar-condicionado">Projeto de Climatização</a></li></ul></div>
+      <div><p class="tit">Empresa</p><ul><li><a href="/sobre">Sobre a A12</a></li><li><a href="/portfolio">Portfólio</a></li><li><a href="/modelos-3d">Modelos 3D</a></li><li><a href="/artigos">Artigos</a></li><li><a href="/faq">Perguntas frequentes</a></li><li><a href="/contato">Contato</a></li><li><a href="/privacidade">Política de privacidade</a></li></ul></div>
+      <div><p class="tit">Contato</p><ul>
         <li><a href="https://api.whatsapp.com/send/?phone=5512974022062&amp;text=Ol%C3%A1%2C+vim+pelo+site+da+A12+Engenharia+e+gostaria+de+solicitar+um+or%C3%A7amento." target="_blank" rel="noopener">(12) 9.7402-2062</a></li>
         <li><a href="mailto:contato@a12engenharia.com.br">contato@a12engenharia.com.br</a></li>
         <li>Seg a Qui: 9h às 18h</li><li>Sexta: 9h às 17h</li>
+        <li><a href="https://search.google.com/local/writereview?placeid=ChIJS6fyszpLzJQRoQYRsRWKuTE" target="_blank" rel="noopener">Avalie a A12 no Google</a></li>
         <li><a href="https://www.instagram.com/a12engenharia/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/company/a12-engenharia-projetos-bim/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.facebook.com/A12Engenharia" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://sketchfab.com/A12Engenharia" target="_blank" rel="noopener">Sketchfab (modelos 3D)</a></li><li><a href="https://share.google/GNgL5Ev5pdwYfVcCN" target="_blank" rel="noopener">Avaliações no Google</a></li>
       </ul></div>
     </div>
@@ -142,6 +143,7 @@ document.querySelectorAll('.viewer button[data-embed]').forEach(function(b){
   document.addEventListener('keydown',function(e){if(!lb.classList.contains('aberto'))return;if(e.key==='Escape')fecha();if(e.key==='ArrowLeft')lb.querySelector('.ant').click();if(e.key==='ArrowRight')lb.querySelector('.prox').click()});
 })();
 // Filtros do portfólio
+(function(){var q=new URLSearchParams(location.search).get('filtro');if(q){var b=document.querySelector('.filtros button[data-filtro="'+q+'"]');if(b)setTimeout(function(){b.click()},0)}})();
 document.querySelectorAll('.filtros button').forEach(function(b){
   b.addEventListener('click',function(){
     document.querySelectorAll('.filtros button').forEach(function(x){x.classList.remove('ativo')});b.classList.add('ativo');

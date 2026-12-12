@@ -11,8 +11,9 @@
         <a class="btn btn-contorno" href="/portfolio">Ver projetos</a>
       </div>
       <div class="selos"><span>100% modelado em Revit</span><span>Entrega em PDF e IFC</span><span>Proposta em 24 horas</span></div>
+      <div style="margin-top:26px">{{ m.selo_google() }}</div>
     </div>
-    <div class="hero-img"><img src="/images/hero.jpg" alt="Modelo BIM com estrutura e instalações compatibilizadas" width="1200" height="900"></div>
+    <div class="hero-img"><img src="/images/hero-residencia-vp.jpg" alt="Modelo BIM da Residência VP em Paraibuna/SP, com estrutura e instalações compatibilizadas" width="1400" height="788" fetchpriority="high"></div>
   </div>
 </section>
 
@@ -36,6 +37,18 @@
       {% endfor %}
     </div>
     <div class="extras"><span>Também fazemos:</span>{% for s in servicos if not s.principal %}<a class="chip" href="/{{ s.slug }}">{{ s.nome }}</a>{% endfor %}<a class="chip" href="/servicos#bim">Modelagem e compatibilização BIM</a></div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="wrap faixa-piscina">
+    <img src="/images/mini/projeto-ht-10.jpg" alt="Piscina de concreto armado com instalações hidráulicas, Residência HT em Ubatuba/SP" loading="lazy" width="720" height="405">
+    <div>
+      <span class="olho">Piscinas</span>
+      <h2>Hidráulica e elétrica de piscinas</h2>
+      <p style="margin:16px 0 24px;font-size:18px">Piscinas convencionais e com borda infinita, com aquecimento e hidromassagem, projetadas em BIM junto com a casa. A casa de máquinas, as tubulações e a elétrica já nascem compatibilizadas com a estrutura.</p>
+      <a class="link-seta" href="/projeto-de-piscinas">Conheça o projeto de piscinas →</a>
+    </div>
   </div>
 </section>
 
@@ -77,7 +90,7 @@
 
 <section class="secao cinza">
   <div class="wrap">
-    <div class="cabeca-secao centro"><span class="olho">Depoimentos</span><h2>O que dizem nossos clientes</h2></div>
+    <div class="cabeca-secao centro"><span class="olho">Depoimentos</span><h2>O que dizem nossos clientes</h2><div style="margin-top:20px">{{ m.selo_google() }}</div></div>
     <div class="grade g3">{% for d in depoimentos[:3] %}{{ m.depoimento(d) }}{% endfor %}</div>
   </div>
 </section>
