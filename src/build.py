@@ -121,8 +121,11 @@ gerar("faq.html", "faq.html", "/faq", "Perguntas Frequentes | A12 Engenharia",
       menu="faq", faq=C.FAQ, jsonld=[ld(faq_ld), ld(migalhas(("FAQ", "/faq")))])
 
 gerar("contato.html", "contato.html", "/contato", "Contato e Orçamento | A12 Engenharia",
-      "Solicite uma proposta de projeto elétrico, hidrossanitário ou estrutural em BIM. Resposta em até 24 horas, atendimento online para todo o Brasil.",
+      "Peça seu orçamento pelo briefing online, com envio do projeto e proposta em até 24 horas úteis, ou fale com um engenheiro da A12 pelo WhatsApp.",
       menu="contato", sem_chamada=True, jsonld=[ld(migalhas(("Contato", "/contato")))])
+
+gerar("privacidade.html", "privacidade.html", "/privacidade", "Política de Privacidade | A12 Engenharia",
+      "Como a A12 Engenharia trata os dados enviados pelo site, conforme a LGPD.", sitemap=False, sem_chamada=True)
 
 gerar("artigos.html", "artigos.html", "/artigos", "Artigos sobre Projetos Complementares e BIM | A12 Engenharia",
       "Artigos práticos sobre projetos elétricos, hidrossanitários, estruturais, BIM e compatibilização para arquitetos, engenheiros e construtoras.",

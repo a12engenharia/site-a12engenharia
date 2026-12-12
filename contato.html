@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contato e Orçamento | A12 Engenharia</title>
-<meta name="description" content="Solicite uma proposta de projeto elétrico, hidrossanitário ou estrutural em BIM. Resposta em até 24 horas, atendimento online para todo o Brasil.">
+<meta name="description" content="Peça seu orçamento pelo briefing online, com envio do projeto e proposta em até 24 horas úteis, ou fale com um engenheiro da A12 pelo WhatsApp.">
 <link rel="canonical" href="https://a12engenharia.com.br/contato">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="A12 Engenharia">
 <meta property="og:url" content="https://a12engenharia.com.br/contato">
 <meta property="og:title" content="Contato e Orçamento | A12 Engenharia">
-<meta property="og:description" content="Solicite uma proposta de projeto elétrico, hidrossanitário ou estrutural em BIM. Resposta em até 24 horas, atendimento online para todo o Brasil.">
+<meta property="og:description" content="Peça seu orçamento pelo briefing online, com envio do projeto e proposta em até 24 horas úteis, ou fale com um engenheiro da A12 pelo WhatsApp.">
 <meta property="og:image" content="https://a12engenharia.com.br/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -49,38 +49,102 @@
 <section class="cabeca-pagina">
   <div class="wrap">
     <nav class="trilha" aria-label="Você está em"><a href="/">Início</a> › Contato</nav>
-    <span class="olho">Contato</span>
-    <h1>Solicite uma proposta</h1>
-    <p class="lead">Conte um pouco sobre a sua obra. A proposta detalhada por disciplina chega em até 24 horas, sem compromisso.</p>
+    <span class="olho">Orçamento</span>
+    <h1>Solicite seu orçamento</h1>
+    <p class="lead">Escolha como prefere: preencha o briefing online e receba a proposta em até 24 horas úteis, ou fale direto com um engenheiro pelo WhatsApp.</p>
   </div>
 </section>
 
-<section class="secao">
+
+<section class="secao" style="padding-bottom:48px">
+  <div class="wrap">
+    <div class="grade g2 caminhos">
+      <a class="cartao caminho destaque" href="#briefing">
+        <span class="icone"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+        <h3>Briefing online</h3>
+        <p>Responda algumas perguntas sobre a obra, anexe o projeto arquitetônico e envie. Leva cerca de 3 minutos.</p>
+        <ul class="lista-mini"><li>Proposta detalhada em até 24 horas úteis</li><li>Envio do projeto direto pelo site</li><li>Sem compromisso</li></ul>
+        <span class="btn btn-azul">Preencher o briefing</span>
+      </a>
+      <a class="cartao caminho" href="https://api.whatsapp.com/send/?phone=5512974022062&amp;text=Ol%C3%A1%2C+vim+pelo+site+da+A12+Engenharia+e+gostaria+de+solicitar+um+or%C3%A7amento." target="_blank" rel="noopener">
+        <span class="icone"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
+        <h3>Atendimento pelo WhatsApp</h3>
+        <p>Prefere conversar? Fale com um engenheiro da A12, tire dúvidas e envie os arquivos pela conversa.</p>
+        <ul class="lista-mini"><li>Atendimento humano, sem robô</li><li>Seg a Qui: 9h às 18h · Sexta: 9h às 17h</li><li>(12) 9.7402-2062</li></ul>
+        <span class="btn btn-contorno">Falar no WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="secao cinza" id="briefing">
   <div class="wrap lateral">
-    <form class="form" id="form-orcamento" onsubmit="return enviar(event)">
-      <div><label for="nome">Nome</label><input id="nome" name="Nome" required autocomplete="name"></div>
-      <div><label for="empresa">Empresa ou escritório</label><input id="empresa" name="Empresa" autocomplete="organization"></div>
-      <div><label for="perfil">Você é</label><select id="perfil" name="Perfil"><option>Arquiteto(a) ou escritório de arquitetura</option><option>Construtora ou incorporadora</option><option>Engenheiro(a) ou calculista</option><option>Proprietário(a) da obra</option><option>Outro</option></select></div>
-      <div><label for="cidade">Cidade e estado da obra</label><input id="cidade" name="Cidade da obra" placeholder="Ex.: Campinas/SP"></div>
-      <div><label for="tipo">Tipo de obra</label><select id="tipo" name="Tipo de obra"><option>Residência unifamiliar</option><option>Condomínio ou multifamiliar</option><option>Comercial</option><option>Industrial</option><option>Reforma ou ampliação</option></select></div>
-      <div><label for="area">Área construída aproximada (m²)</label><input id="area" name="Área (m²)" inputmode="numeric" placeholder="Ex.: 250"></div>
-      <div class="cheio"><label>Disciplinas de interesse</label>
-        <div class="marcar"><label><input type="checkbox" name="disc" value="Projeto Elétrico">Elétrico</label><label><input type="checkbox" name="disc" value="Projeto Hidrossanitário">Hidrossanitário</label><label><input type="checkbox" name="disc" value="Projeto Estrutural">Estrutural</label><label><input type="checkbox" name="disc" value="Projeto de Gás">Gás</label><label><input type="checkbox" name="disc" value="Projeto de Climatização">Climatização</label><label><input type="checkbox" name="disc" value="Modelagem BIM">Modelagem BIM</label></div>
+    <div class="form-caixa">
+      <div class="etapas-barra" aria-hidden="true"><span class="ativa">1. Você</span><span>2. A obra</span><span>3. Arquivos</span></div>
+      <form id="form-orcamento" novalidate>
+        <input type="text" name="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
+        <fieldset class="etapa ativa" data-etapa="1">
+          <legend>Seus dados</legend>
+          <div class="form">
+            <div><label for="nome">Nome *</label><input id="nome" name="nome" required autocomplete="name"></div>
+            <div><label for="empresa">Empresa ou escritório</label><input id="empresa" name="empresa" autocomplete="organization"></div>
+            <div><label for="email">E-mail *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+            <div><label for="telefone">WhatsApp *</label><input id="telefone" name="telefone" type="tel" required autocomplete="tel" placeholder="(00) 00000-0000"></div>
+            <div class="cheio"><label for="perfil">Você é</label><select id="perfil" name="perfil"><option>Arquiteto(a) ou escritório de arquitetura</option><option>Construtora ou incorporadora</option><option>Engenheiro(a) ou calculista</option><option>Proprietário(a) da obra</option><option>Outro</option></select></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="etapa" data-etapa="2">
+          <legend>Sobre a obra</legend>
+          <div class="form">
+            <div><label for="cidade">Cidade e estado *</label><input id="cidade" name="cidade" required placeholder="Ex.: Campinas/SP"></div>
+            <div><label for="tipo">Tipo de obra</label><select id="tipo" name="tipo"><option>Residência unifamiliar</option><option>Condomínio ou multifamiliar</option><option>Comercial</option><option>Industrial</option><option>Reforma ou ampliação</option><option>Outro</option></select></div>
+            <div><label for="area">Área construída aproximada (m²)</label><input id="area" name="area" inputmode="numeric" placeholder="Ex.: 250"></div>
+            <div><label for="pavimentos">Número de pavimentos</label><select id="pavimentos" name="pavimentos"><option>Térreo</option><option>2 pavimentos</option><option>3 pavimentos</option><option>4 ou mais</option></select></div>
+            <div class="cheio"><label>Disciplinas de interesse *</label>
+              <div class="marcar" id="disciplinas"><label><input type="checkbox" name="disciplinas" value="Elétrico">Elétrico</label><label><input type="checkbox" name="disciplinas" value="Hidrossanitário">Hidrossanitário</label><label><input type="checkbox" name="disciplinas" value="Estrutural">Estrutural</label><label><input type="checkbox" name="disciplinas" value="Gás">Gás</label><label><input type="checkbox" name="disciplinas" value="Climatização">Climatização</label><label><input type="checkbox" name="disciplinas" value="Modelagem BIM">Modelagem BIM</label></div>
+            </div>
+            <div><label for="etapa">Etapa do projeto arquitetônico</label><select id="etapa" name="etapa"><option>Estudo preliminar</option><option>Anteprojeto</option><option>Projeto legal aprovado</option><option>Projeto executivo</option><option>Não sei informar</option></select></div>
+            <div><label for="prazo">Prazo desejado</label><select id="prazo" name="prazo"><option>Sem urgência</option><option>Até 30 dias</option><option>Até 15 dias</option><option>Urgente</option></select></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="etapa" data-etapa="3">
+          <legend>Projeto arquitetônico</legend>
+          <div class="form">
+            <div class="cheio">
+              <label for="arquivos">Anexe os arquivos (PDF, DWG, DXF, RVT, IFC, imagens ou ZIP)</label>
+              <label class="soltar" for="arquivos"><input id="arquivos" name="arquivos" type="file" multiple accept=".pdf,.dwg,.dxf,.rvt,.ifc,.jpg,.jpeg,.png,.zip"><strong>Clique para escolher</strong> ou arraste os arquivos aqui<small>Até 4 MB no total</small></label>
+              <ul id="lista-arquivos" class="lista-arquivos"></ul>
+            </div>
+            <div class="cheio"><label for="link">Arquivos grandes? Cole um link (Google Drive, WeTransfer, Dropbox)</label><input id="link" name="link" type="url" placeholder="https://"></div>
+            <div class="cheio"><label for="mensagem">Observações</label><textarea id="mensagem" name="mensagem" placeholder="Algo importante sobre a obra ou o projeto?"></textarea></div>
+            <label class="cheio aceite"><input type="checkbox" id="aceite" required><span>Concordo com o uso destes dados para a elaboração do orçamento, conforme a <a href="/privacidade" target="_blank">política de privacidade</a>.</span></label>
+          </div>
+        </fieldset>
+
+        <p class="erro-form" id="erro" role="alert"></p>
+        <div class="navegar">
+          <button type="button" class="btn btn-contorno" id="voltar" hidden>Voltar</button>
+          <button type="button" class="btn btn-azul" id="avancar">Continuar</button>
+          <button type="submit" class="btn btn-dourado" id="enviar" hidden>Enviar pedido de orçamento</button>
+        </div>
+      </form>
+      <div id="sucesso" class="sucesso" hidden>
+        <span class="icone"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <h3>Pedido recebido!</h3>
+        <p>Obrigado. Vamos analisar o seu projeto e enviar a proposta em até 24 horas úteis, no e-mail e no WhatsApp informados.</p>
+        <a class="btn btn-contorno" href="https://api.whatsapp.com/send/?phone=5512974022062&amp;text=Ol%C3%A1%2C+vim+pelo+site+da+A12+Engenharia+e+gostaria+de+solicitar+um+or%C3%A7amento." target="_blank" rel="noopener">Falar no WhatsApp agora</a>
       </div>
-      <div class="cheio"><label for="msg">Conte mais sobre o projeto</label><textarea id="msg" name="Mensagem" placeholder="Prazo desejado, etapa em que está o projeto arquitetônico, detalhes importantes..."></textarea></div>
-      <div class="cheio" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-        <button class="btn btn-azul" type="submit">Enviar pelo WhatsApp</button>
-        <button class="btn btn-contorno" type="button" onclick="enviar(event,'email')">Enviar por e-mail</button>
-      </div>
-      <p class="obs cheio">Depois de enviar, anexe o projeto arquitetônico (PDF ou DWG) na conversa ou no e-mail.</p>
-    </form>
+    </div>
     <aside class="caixa">
-      <h3>Fale direto com a gente</h3>
+      <h3>Como funciona depois do envio</h3>
+      <ol class="mini-passos"><li>Recebemos o seu briefing e os arquivos.</li><li>Analisamos o projeto e as disciplinas pedidas.</li><li>Você recebe a proposta detalhada em até 24 horas úteis.</li></ol>
       <ul class="contato-info">
         <li><small>WhatsApp</small><a href="https://api.whatsapp.com/send/?phone=5512974022062&amp;text=Ol%C3%A1%2C+vim+pelo+site+da+A12+Engenharia+e+gostaria+de+solicitar+um+or%C3%A7amento." target="_blank" rel="noopener">(12) 9.7402-2062</a></li>
         <li><small>E-mail</small><a href="mailto:contato@a12engenharia.com.br">contato@a12engenharia.com.br</a></li>
         <li><small>Horário</small><span>Seg a Qui: 9h às 18h · Sexta: 9h às 17h</span></li>
-        <li><small>Sede</small><span>São José dos Campos/SP · atendimento online para todo o Brasil</span></li>
       </ul>
     </aside>
   </div>
@@ -98,7 +162,7 @@
         <p style="color:#aab5c6;max-width:300px">Projetos elétrico, hidrossanitário e estrutural em BIM para arquitetos, construtoras e incorporadoras de todo o Brasil.</p>
       </div>
       <div><h4>Serviços</h4><ul><li><a href="/projeto-eletrico">Projeto Elétrico</a></li><li><a href="/projeto-hidrossanitario">Projeto Hidrossanitário</a></li><li><a href="/projeto-estrutural">Projeto Estrutural</a></li><li><a href="/projeto-de-gas">Projeto de Gás</a></li><li><a href="/projeto-ar-condicionado">Projeto de Climatização</a></li></ul></div>
-      <div><h4>Empresa</h4><ul><li><a href="/sobre">Sobre a A12</a></li><li><a href="/portfolio">Portfólio</a></li><li><a href="/modelos-3d">Modelos 3D</a></li><li><a href="/artigos">Artigos</a></li><li><a href="/faq">Perguntas frequentes</a></li><li><a href="/contato">Contato</a></li></ul></div>
+      <div><h4>Empresa</h4><ul><li><a href="/sobre">Sobre a A12</a></li><li><a href="/portfolio">Portfólio</a></li><li><a href="/modelos-3d">Modelos 3D</a></li><li><a href="/artigos">Artigos</a></li><li><a href="/faq">Perguntas frequentes</a></li><li><a href="/contato">Contato</a></li><li><a href="/privacidade">Política de privacidade</a></li></ul></div>
       <div><h4>Contato</h4><ul>
         <li><a href="https://api.whatsapp.com/send/?phone=5512974022062&amp;text=Ol%C3%A1%2C+vim+pelo+site+da+A12+Engenharia+e+gostaria+de+solicitar+um+or%C3%A7amento." target="_blank" rel="noopener">(12) 9.7402-2062</a></li>
         <li><a href="mailto:contato@a12engenharia.com.br">contato@a12engenharia.com.br</a></li>
@@ -154,19 +218,30 @@ document.querySelectorAll('.filtros button').forEach(function(b){
 </script>
 
 <script>
-function enviar(e,via){
-  e.preventDefault();
-  var f=document.getElementById('form-orcamento');
-  if(!f.reportValidity())return false;
-  var linhas=['Olá! Vim pelo site da A12 Engenharia e gostaria de uma proposta.',''];
-  f.querySelectorAll('input:not([type=checkbox]),select,textarea').forEach(function(c){if(c.value.trim())linhas.push('*'+c.name+':* '+c.value.trim())});
-  var d=[].slice.call(f.querySelectorAll('input[name=disc]:checked')).map(function(c){return c.value});
-  if(d.length)linhas.push('*Disciplinas:* '+d.join(', '));
-  var txt=linhas.join('\n');
-  if(via==='email'){location.href='mailto:contato@a12engenharia.com.br?subject='+encodeURIComponent('Pedido de proposta pelo site')+'&body='+encodeURIComponent(txt.replace(/\*/g,''));}
-  else{window.open('https://api.whatsapp.com/send/?phone=5512974022062&text='+encodeURIComponent(txt),'_blank');}
-  return false;
-}
+(function(){
+  var f=document.getElementById('form-orcamento'),etapas=[].slice.call(f.querySelectorAll('.etapa')),barra=[].slice.call(document.querySelectorAll('.etapas-barra span'));
+  var atual=0,erro=document.getElementById('erro'),bV=document.getElementById('voltar'),bA=document.getElementById('avancar'),bE=document.getElementById('enviar');
+  var inp=document.getElementById('arquivos'),lista=document.getElementById('lista-arquivos'),LIM=4*1024*1024;
+  function mostra(i){atual=i;etapas.forEach(function(e,k){e.classList.toggle('ativa',k===i)});barra.forEach(function(b,k){b.classList.toggle('ativa',k<=i)});
+    bV.hidden=i===0;bA.hidden=i===etapas.length-1;bE.hidden=i!==etapas.length-1;erro.textContent='';
+    document.getElementById('briefing').scrollIntoView({behavior:'smooth'});}
+  function valida(i){var ok=true;etapas[i].querySelectorAll('[required]').forEach(function(c){if(!c.checkValidity()){ok=false;c.classList.add('invalido')}else c.classList.remove('invalido')});
+    if(!ok){erro.textContent='Preencha os campos obrigatórios (*) para continuar.';return false}
+    if(i===1&&!f.querySelector('input[name=disciplinas]:checked')){erro.textContent='Escolha pelo menos uma disciplina.';return false}
+    if(i===2){var t=0;for(var k=0;k<inp.files.length;k++)t+=inp.files[k].size;if(t>LIM){erro.textContent='Os arquivos passam de 4 MB. Envie os maiores por link (Google Drive, WeTransfer).';return false}}
+    return true}
+  bA.onclick=function(){if(valida(atual))mostra(atual+1)};bV.onclick=function(){mostra(atual-1)};
+  inp.onchange=function(){lista.innerHTML='';var t=0;for(var k=0;k<inp.files.length;k++){var a=inp.files[k];t+=a.size;var li=document.createElement('li');li.textContent=a.name+' · '+(a.size/1048576).toFixed(1)+' MB';lista.appendChild(li)}
+    if(t>LIM){var li=document.createElement('li');li.className='alerta';li.textContent='Total acima de 4 MB: use o campo de link para os arquivos grandes.';lista.appendChild(li)}};
+  f.onsubmit=function(e){e.preventDefault();if(!valida(2))return;
+    bE.disabled=true;bE.textContent='Enviando...';
+    fetch('/api/orcamento',{method:'POST',body:new FormData(f)}).then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(d){
+      if(d.ok){f.hidden=true;document.querySelector('.etapas-barra').hidden=true;document.getElementById('sucesso').hidden=false;document.getElementById('briefing').scrollIntoView({behavior:'smooth'});}
+      else throw 0;
+    }).catch(function(){bE.disabled=false;bE.textContent='Enviar pedido de orçamento';
+      erro.innerHTML='Não conseguimos enviar agora. Tente de novo ou <a href="https://api.whatsapp.com/send/?phone=5512974022062&amp;text=Ol%C3%A1%2C+vim+pelo+site+da+A12+Engenharia+e+gostaria+de+solicitar+um+or%C3%A7amento." target="_blank" rel="noopener">fale com a gente pelo WhatsApp</a>.';});
+  };
+})();
 </script>
 
 <script defer src="/_vercel/insights/script.js"></script>
