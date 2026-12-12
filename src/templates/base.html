@@ -33,13 +33,12 @@
       <li><a href="/sobre" {% if menu=='sobre' %}class="ativo"{% endif %}>Sobre</a></li>
       <li><a href="/servicos" {% if menu=='servicos' %}class="ativo"{% endif %}>Serviços<span class="seta-menu">▼</span></a>
         <ul class="sub">{% for s in servicos %}<li><a href="/{{ s.slug }}">{{ s.nome }}</a></li>{% endfor %}</ul></li>
-      <li><a href="/portfolio" {% if menu=='portfolio' %}class="ativo"{% endif %}>Portfólio<span class="seta-menu">▼</span></a>
-        <ul class="sub"><li><a href="/portfolio">Projetos entregues</a></li><li><a href="/modelos-3d">Modelos 3D</a></li></ul></li>
-      <li><a href="/artigos" {% if menu=='artigos' %}class="ativo"{% endif %}>Artigos</a></li>
+      <li><a href="/portfolio" {% if menu=='portfolio' %}class="ativo"{% endif %}>Portfólio</a></li>
       <li><a href="/faq" {% if menu=='faq' %}class="ativo"{% endif %}>FAQ</a></li>
       <li><a href="/contato" {% if menu=='contato' %}class="ativo"{% endif %}>Contato</a></li>
+      <li class="so-celular"><a href="/contato" class="btn btn-dourado">Solicite um orçamento</a></li>
     </ul>
-    <a href="/contato" class="btn btn-azul btn-pequeno">Solicitar orçamento</a>
+    <a href="/contato" class="btn btn-dourado btn-pequeno btn-topo">Solicite um orçamento</a>
   </div>
 </header>
 
@@ -52,7 +51,7 @@
   <div class="wrap">
     <div class="chamada">
       <div>
-        <h2>Vamos tirar o seu projeto do papel?</h2>
+        <h2>Vamos tirar seu projeto do papel?</h2>
         <p>Envie o projeto arquitetônico e receba uma proposta detalhada em até 24 horas.</p>
       </div>
       <div class="acoes">

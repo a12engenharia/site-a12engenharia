@@ -1,82 +1,46 @@
 {% extends "base.html" %}{% import "_m.html" as m with context %}
 {% block conteudo %}
-<section class="hero">
-  <div class="wrap">
+<section class="hero2">
+  <img class="hero2-img" src="/images/hero-residencia-vp.jpg" alt="Modelo BIM da Residência VP em Paraibuna/SP, com estrutura e instalações compatibilizadas" width="1400" height="788" fetchpriority="high">
+  <div class="wrap hero2-conteudo">
+    <span class="olho">A12 Engenharia · Projetos complementares em BIM</span>
+    <h1>Centralização. Compatibilização. <em>Visão técnica integrada.</em></h1>
+    <p class="lead">Projetos elétrico, hidrossanitário e estrutural desenvolvidos no mesmo modelo, por um único escritório, para obras em todo o Brasil.</p>
+    <div class="acoes">
+      <a class="btn btn-dourado" href="/contato">Solicite um orçamento</a>
+      <a class="btn btn-vazado" href="/portfolio">Ver projetos</a>
+    </div>
+    <div class="hero2-selo">{{ m.selo_google() }}</div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="wrap atuacao">
     <div>
-      <span class="olho">Engenharia de projetos complementares</span>
-      <h1>Projetos elétrico, hidrossanitário e estrutural <em>em BIM</em></h1>
-      <p class="lead">Todas as disciplinas de instalações e estrutura em um único escritório, compatibilizadas no mesmo modelo. Menos retrabalho, menos interferência e mais clareza para quem executa a obra.</p>
-      <div class="acoes">
-        <a class="btn btn-azul" href="/contato">Solicitar orçamento</a>
-        <a class="btn btn-contorno" href="/portfolio">Ver projetos</a>
+      <span class="olho">Onde já atuamos</span>
+      <h2>Projetos entregues de norte a sul do Brasil</h2>
+      <p class="sub">Atendimento 100% online, com o mesmo padrão técnico em qualquer estado.</p>
+      <div class="nums">
+        <div><strong>{{ total_projetos }}<small>+</small></strong><span>projetos entregues</span></div>
+        <div><strong>{{ cidades|length }}</strong><span>cidades atendidas</span></div>
+        <div><strong>{{ estados|length }}</strong><span>estados</span></div>
+        <div><strong>2020</strong><span>início da empresa</span></div>
       </div>
-      <div class="selos"><span>100% modelado em Revit</span><span>Entrega em PDF e IFC</span><span>Proposta em 24 horas</span></div>
-      <div style="margin-top:26px">{{ m.selo_google() }}</div>
+      <p class="cidades">{{ cidades|join(' · ') }}</p>
     </div>
-    <div class="hero-img"><img src="/images/hero-residencia-vp.jpg" alt="Modelo BIM da Residência VP em Paraibuna/SP, com estrutura e instalações compatibilizadas" width="1400" height="788" fetchpriority="high"></div>
-  </div>
-</section>
-
-<section style="background:linear-gradient(180deg,#fff 50%,var(--cinza) 50%);padding:0 0 0">
-  <div class="wrap">
-    <div class="numeros">{% for n,mais,l in numeros %}<div><strong>{{ n }}<small>{{ mais }}</small></strong><span>{{ l }}</span></div>{% endfor %}</div>
-  </div>
-</section>
-
-<section class="secao cinza" style="padding-top:88px">
-  <div class="wrap">
-    <div class="linha-titulo">
-      <div class="cabeca-secao"><span class="olho">Serviços</span><h2>O que entregamos</h2><p>Projetos executivos completos, com documentação, quantitativos e memoriais para aprovação e execução.</p></div>
-      <a class="link-seta" href="/servicos">Todos os serviços →</a>
-    </div>
-    <div class="grade g3">
-      {% for s in servicos if s.principal %}
-      <a class="cartao destaque" href="/{{ s.slug }}" style="text-decoration:none">
-        {{ m.icone(s.icone) }}<h3>{{ s.nome }}</h3><p>{{ s.resumo }}</p><span class="link-seta">Saiba mais →</span>
-      </a>
-      {% endfor %}
-    </div>
-    <div class="extras"><span>Também fazemos:</span>{% for s in servicos if not s.principal %}<a class="chip" href="/{{ s.slug }}">{{ s.nome }}</a>{% endfor %}<a class="chip" href="/servicos#bim">Modelagem e compatibilização BIM</a></div>
-  </div>
-</section>
-
-<section class="secao">
-  <div class="wrap faixa-piscina">
-    <img src="/images/mini/projeto-ht-10.jpg" alt="Piscina de concreto armado com instalações hidráulicas, Residência HT em Ubatuba/SP" loading="lazy" width="720" height="405">
-    <div>
-      <span class="olho">Piscinas</span>
-      <h2>Hidráulica e elétrica de piscinas</h2>
-      <p style="margin:16px 0 24px;font-size:18px">Piscinas convencionais e com borda infinita, com aquecimento e hidromassagem, projetadas em BIM junto com a casa. A casa de máquinas, as tubulações e a elétrica já nascem compatibilizadas com a estrutura.</p>
-      <a class="link-seta" href="/projeto-de-piscinas">Conheça o projeto de piscinas →</a>
-    </div>
-  </div>
-</section>
-
-<section class="secao azul">
-  <div class="wrap duas-col">
-    <div>
-      <span class="olho">Projetos em 3D</span>
-      <h2>Veja o projeto antes de a obra começar</h2>
-      <p style="margin:18px 0 28px;font-size:18px">Todos os nossos projetos nascem num modelo 3D. Gire, aproxime e explore as instalações de um projeto real, direto no navegador.</p>
-      <a class="btn btn-dourado" href="/modelos-3d">Ver todos os modelos 3D</a>
-    </div>
-    <div>{{ m.viewer(modelo_destaque) }}<p class="nota-3d">Clique para carregar. Use o mouse ou o dedo para girar e aproximar.</p></div>
-  </div>
-</section>
-
-<section class="secao">
-  <div class="wrap">
-    <div class="linha-titulo">
-      <div class="cabeca-secao"><span class="olho">Portfólio</span><h2>Projetos entregues</h2><p>Residências, condomínios e projetos comerciais em vários estados, todos desenvolvidos em BIM.</p></div>
-      <a class="link-seta" href="/portfolio">Ver portfólio completo →</a>
-    </div>
-    <div class="grade g3">{% for p in projetos[:3] %}{{ m.cartao_projeto(p, nomes_disc) }}{% endfor %}</div>
+    <figure class="mapa">
+      <svg viewBox="{{ mapa.viewBox }}" role="img" aria-label="Mapa do Brasil com os estados onde a A12 Engenharia já entregou projetos: {{ estados|join(', ') }}">
+        {% for e in mapa.estados %}<path d="{{ e.d }}" class="uf{% if e.id in ufs %} ativo{% endif %}"><title>{{ e.nome }}</title></path>{% endfor %}
+        {% for e in mapa.estados if e.id in ufs %}<g class="pino" transform="translate({{ '%.1f'|format(e.c[0]) }} {{ '%.1f'|format(e.c[1]) }})"><circle r="13" class="halo"/><circle r="6.5" class="ponto"/><circle r="2.6" class="miolo"/></g>{% endfor %}
+      </svg>
+      <figcaption>Mapa: SVG Maps, licença CC BY 4.0</figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="secao cinza">
   <div class="wrap">
-    <div class="cabeca-secao"><span class="olho">Como trabalhamos</span><h2>Do contato à entrega final</h2><p>Um processo simples e documentado. Você envia o projeto e nós cuidamos do resto.</p></div>
+    <div class="cabeca-secao"><span class="olho">Como funciona</span><h2>Do contato à entrega</h2><p>Um processo simples, com prazo e valor definidos desde o início.</p></div>
     <div class="passos seis">{% for t,d in processo %}<div class="passo"><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
   </div>
 </section>
@@ -94,18 +58,5 @@
     <div class="grade g3">{% for d in depoimentos[:3] %}{{ m.depoimento(d) }}{% endfor %}</div>
   </div>
 </section>
-
-
-{% if artigos %}
-<section class="secao">
-  <div class="wrap">
-    <div class="linha-titulo">
-      <div class="cabeca-secao"><span class="olho">Artigos</span><h2>Conteúdo para quem projeta e constrói</h2></div>
-      <a class="link-seta" href="/artigos">Todos os artigos →</a>
-    </div>
-    <div class="grade g3">{% for a in artigos[:3] %}{{ m.cartao_artigo(a) }}{% endfor %}</div>
-  </div>
-</section>
-{% endif %}
 <div style="height:96px"></div>
 {% endblock %}

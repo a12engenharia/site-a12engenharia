@@ -209,6 +209,7 @@ PUBLICOS = [
 ]
 
 ESTADOS = ["São Paulo", "Rio de Janeiro", "Minas Gerais", "Santa Catarina", "Rio Grande do Sul", "Pará", "Pernambuco", "Bahia"]
+UFS = ["sp", "rj", "mg", "sc", "rs", "pa", "pe", "ba"]
 CIDADES = ["São José dos Campos/SP", "Jacareí/SP", "Caçapava/SP", "Monteiro Lobato/SP", "Paraibuna/SP", "Caraguatatuba/SP",
            "Ubatuba/SP", "Guarulhos/SP", "Campinas/SP", "Itatiba/SP", "Paraty/RJ", "Lagoa Santa/MG", "Manhuaçu/MG",
            "Faxinal dos Guedes/SC", "Veranópolis/RS", "Recife/PE", "Ipirá/BA"]

@@ -347,3 +347,48 @@ legend{font-size:22px;font-weight:700;color:var(--azul);margin-bottom:20px}
 @media(max-width:900px){.faixa-piscina{grid-template-columns:1fr;gap:32px}}
 
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== início objetivo ===== */
+.btn-topo{box-shadow:0 6px 18px rgba(184,145,58,.35);font-weight:700}
+.btn-vazado{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
+.btn-vazado:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.so-celular{display:none}
+.hero2{position:relative;min-height:min(86vh,760px);display:flex;align-items:center;overflow:hidden;background:var(--azul-3)}
+.hero2-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% center}
+.hero2::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,23,41,.95) 0%,rgba(11,23,41,.88) 45%,rgba(11,23,41,.55) 68%,rgba(11,23,41,.12) 100%)}
+.hero2-conteudo{width:100%;position:relative;z-index:1;padding-top:72px;padding-bottom:72px}
+.hero2 .olho{color:var(--dourado-claro)}.hero2 .olho::before{background:var(--dourado-claro)}
+.hero2 h1{color:#fff;max-width:640px;font-size:clamp(36px,4.6vw,58px)}
+.hero2 h1 em{font-style:normal;color:var(--dourado-claro)}
+.hero2 .lead{color:#d3dbe6;font-size:19px;max-width:540px;margin:22px 0 32px}
+.hero2 .acoes{display:flex;gap:14px;flex-wrap:wrap}
+.hero2-selo{margin-top:34px}
+.atuacao{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.atuacao .sub{font-size:18px;margin-top:14px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:36px;border-top:1px solid var(--linha);border-left:1px solid var(--linha)}
+.nums div{padding:24px 26px;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.nums strong{display:block;font-size:44px;font-weight:700;color:var(--azul);line-height:1;letter-spacing:-.02em}
+.nums strong small{color:var(--dourado-texto);font-size:30px}
+.nums span{display:block;margin-top:8px;font-size:15px;color:var(--texto-2)}
+.cidades{margin-top:24px;font-size:14.5px;line-height:1.9;color:var(--texto-3)}
+.mapa{margin:0;position:relative}
+.mapa svg{width:100%;height:auto;display:block;max-height:620px}
+.mapa .uf{fill:#fff;stroke:#c3cad6;stroke-width:1;stroke-linejoin:round;transition:fill .2s}
+.mapa .uf.ativo{fill:#eef2f8;stroke:#9aa6b8}
+.mapa .uf:hover{fill:#e4e9f1}
+.mapa .pino .halo{fill:rgba(184,145,58,.18);animation:pulso 2.8s ease-out infinite}
+.mapa .pino .ponto{fill:var(--azul);stroke:#fff;stroke-width:2}
+.mapa .pino .miolo{fill:var(--dourado-claro)}
+@keyframes pulso{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.mapa .pino .halo{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.mapa .pino .halo{animation:none}}
+.mapa figcaption{font-size:11px;color:var(--texto-3);text-align:right;margin-top:6px}
+@media(max-width:900px){
+  .atuacao{grid-template-columns:1fr;gap:40px}
+  .so-celular{display:block;padding-top:14px}
+  .so-celular .btn{width:100%;border:0!important;color:var(--azul)!important}
+  .hero2{min-height:auto}
+  .hero2::after{background:linear-gradient(180deg,rgba(11,23,41,.55) 0%,rgba(11,23,41,.88) 55%,rgba(11,23,41,.95) 100%)}
+  .hero2-conteudo{padding-top:96px;padding-bottom:56px}
+  .nums strong{font-size:36px}
+}

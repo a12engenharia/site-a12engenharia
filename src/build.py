@@ -21,6 +21,7 @@ MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "a
 NOMES_DISC = {"eletrico": "Elétrico", "hidrossanitario": "Hidrossanitário", "estrutural": "Estrutural", "piscina": "Piscina", "climatizacao": "Climatização"}
 
 servicos = C.carregar_servicos()
+MAPA = json.load(open(os.path.join(RAIZ, "src", "mapa_brasil.json"), encoding="utf-8"))
 projetos = C.carregar_projetos()
 modelos = list(C.MODELOS.values())
 hoje = datetime.date.today()
@@ -84,8 +85,8 @@ def gerar(tpl, arquivo, url, titulo, descricao, sitemap=True, **extra):
 # ---- páginas ----
 gerar("inicio.html", "index.html", "/", "A12 Engenharia | Projetos Elétrico, Hidrossanitário e Estrutural em BIM",
       "Projetos elétrico, hidrossanitário e estrutural em BIM, compatibilizados no mesmo modelo. Entrega em PDF e IFC, proposta em 24h e atendimento online para todo o Brasil.",
-      menu="inicio", numeros=C.NUMEROS, processo=C.PROCESSO, projetos=projetos, depoimentos=C.DEPOIMENTOS,
-      logos=C.LOGOS, artigos=artigos, modelo_destaque=C.MODELOS["sobrado-sjc"], jsonld=[ld(ORG)])
+      menu="inicio", processo=C.PROCESSO, depoimentos=C.DEPOIMENTOS, estados=C.ESTADOS, cidades=C.CIDADES,
+      ufs=C.UFS, mapa=MAPA, total_projetos=19, jsonld=[ld(ORG)])
 
 gerar("servicos.html", "servicos.html", "/servicos", "Serviços | Projetos Complementares em BIM | A12 Engenharia",
       "Projetos elétrico, hidrossanitário e estrutural em BIM, além de gás, climatização e modelagem BIM. Tudo compatibilizado e entregue em PDF e IFC.",
