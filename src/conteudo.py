@@ -208,9 +208,12 @@ PUBLICOS = [
     ("Engenheiros e calculistas", "Você precisa subcontratar disciplinas ou modelagem BIM para completar o seu escopo. Trabalhamos em regime white label, entregando com a sua marca.", "White label disponível"),
 ]
 
+ESTADOS = ["São Paulo", "Rio de Janeiro", "Minas Gerais", "Santa Catarina", "Rio Grande do Sul", "Pará", "Pernambuco", "Bahia"]
+CIDADES = ["São José dos Campos/SP", "Jacareí/SP", "Caçapava/SP", "Monteiro Lobato/SP", "Paraibuna/SP", "Caraguatatuba/SP",
+           "Ubatuba/SP", "Guarulhos/SP", "Campinas/SP", "Paraty/RJ", "Lagoa Santa/MG", "Manhuaçu/MG",
+           "Faxinal dos Guedes/SC", "Veranópolis/RS", "Recife/PE", "Ipirá/BA"]
 NUMEROS = [("2020", "", "Início da empresa"), ("19", "+", "Projetos BIM entregues"),
-           ("6", "", "Estados atendidos"), ("13", "+", "Cidades atendidas")]
-ESTADOS = ["São Paulo", "Minas Gerais", "Santa Catarina", "Pará", "Pernambuco", "Bahia"]
+           (str(len(ESTADOS)), "", "Estados atendidos"), (str(len(CIDADES)), "+", "Cidades atendidas")]
 
 DEPOIMENTOS = [
     {"texto": "Excelente profissional! O primeiro projeto que contratei o Eng. Guilherme foi para Minas Gerais, um super projeto das instalações hidrossanitárias e elétricas. Guilherme teve muita atenção aos detalhamentos, ao dimensionamento do projeto, às exigências do cliente, atendendo aos prazos das entregas e superando as expectativas. Já tivemos outros projetos depois desse e super indico!",
@@ -232,7 +235,7 @@ FAQ = [
         ("Como recebo a proposta de orçamento?", "Envie o projeto arquitetônico pelo WhatsApp, por e-mail ou pelo formulário de contato e receba uma proposta detalhada por disciplina em até 24 horas, sem compromisso."),
         ("O atendimento é presencial ou remoto?", "100% remoto. A A12 Engenharia atende clientes em todo o Brasil por videoconferência, com entregas digitais em PDF e IFC. Não há custo de deslocamento nem de visita técnica."),
         ("Vocês trabalham em regime white label?", "Sim. Para engenheiros e escritórios que precisam subcontratar disciplinas, entregamos os projetos com a sua marca, sem interferência na sua relação com o cliente final."),
-        ("Em quais estados vocês já atuaram?", "Já entregamos projetos em São Paulo, Minas Gerais, Santa Catarina, Pará, Pernambuco e Bahia, e atendemos todo o território nacional."),
+        ("Em quais estados vocês já atuaram?", "Já entregamos projetos em São Paulo, Rio de Janeiro, Minas Gerais, Santa Catarina, Rio Grande do Sul, Pará, Pernambuco e Bahia, em mais de 16 cidades, e atendemos todo o território nacional."),
     ]),
     ("Prazos e entregas", [
         ("Qual o prazo médio de entrega dos projetos?", "Projetos residenciais simples ficam prontos entre 10 e 20 dias úteis. Projetos multifamiliares e comerciais levam entre 20 e 40 dias úteis, dependendo da complexidade e das disciplinas contratadas."),

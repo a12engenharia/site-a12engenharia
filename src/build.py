@@ -118,7 +118,7 @@ gerar("modelos3d.html", "modelos-3d.html", "/modelos-3d", "Modelos 3D dos Projet
 
 gerar("sobre.html", "sobre.html", "/sobre", "Sobre a A12 Engenharia | Projetos Complementares em BIM",
       "Conheça a A12 Engenharia: escritório de projetos elétrico, hidrossanitário e estrutural em BIM, fundado pelo engenheiro civil Guilherme Gouvêa.",
-      menu="sobre", processo=C.PROCESSO, publicos=C.PUBLICOS, logos=C.LOGOS, depoimentos=C.DEPOIMENTOS, estados=C.ESTADOS,
+      menu="sobre", processo=C.PROCESSO, publicos=C.PUBLICOS, logos=C.LOGOS, depoimentos=C.DEPOIMENTOS, estados=C.ESTADOS, cidades=C.CIDADES,
       jsonld=[ld(ORG), ld(migalhas(("Sobre", "/sobre")))])
 
 faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
