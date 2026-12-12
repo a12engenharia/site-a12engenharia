@@ -150,7 +150,7 @@ nav ul a:hover{color:var(--gold)}
 </div>
 
 <script>
-const projetos = [
+const projetosTodos = [
   {
     nome: 'Projeto Farol',
     loc: 'Itatiba, SP',
@@ -285,6 +285,8 @@ const projetos = [
     imgs: [], emConstrucao: true
   }
 ];
+// Projetos sem imagem ficam ocultos até ter material
+const projetos = projetosTodos.filter(function(p){ return !p.emConstrucao; });
 
 // Separar projetos com e sem imagem
 function getEstadoSigla(loc) {

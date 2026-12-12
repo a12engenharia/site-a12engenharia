@@ -808,7 +808,7 @@ footer{background:#0d1525;border-top:1px solid rgba(206,169,74,.25);padding:36px
 
 <script>
 // ── DADOS DOS PROJETOS ────────────────────────────────────────────────────────
-const projetos = [ { nome: 'Projeto Farol', loc: 'Itatiba, SP', desc: 'Residência com projeto hidrossanitário completo em BIM — água fria e quente com aquecimento solar, boiler e anel de recirculação, esgoto e ventilação, drenagem pluvial com cisterna enterrada e reúso de água da chuva para irrigação.', discs: ['Água fria','Água quente solar','Boiler','Recirculação','Esgoto','Pluvial','Reúso de água'], imgs: ['images/farol-itatiba-modelo-bim-edificacao.jpg','images/farol-itatiba-hidrossanitario-bim-visao-geral.jpg','images/farol-itatiba-aquecimento-solar-reservatorios.jpg','images/farol-itatiba-casa-de-maquinas-boiler.jpg','images/farol-itatiba-coletores-solares.jpg','images/farol-itatiba-banheiro-isometrico.jpg','images/farol-itatiba-drenagem-pluvial.jpg'] }, 
+const projetosTodos = [ { nome: 'Projeto Farol', loc: 'Itatiba, SP', desc: 'Residência com projeto hidrossanitário completo em BIM — água fria e quente com aquecimento solar, boiler e anel de recirculação, esgoto e ventilação, drenagem pluvial com cisterna enterrada e reúso de água da chuva para irrigação.', discs: ['Água fria','Água quente solar','Boiler','Recirculação','Esgoto','Pluvial','Reúso de água'], imgs: ['images/farol-itatiba-modelo-bim-edificacao.jpg','images/farol-itatiba-hidrossanitario-bim-visao-geral.jpg','images/farol-itatiba-aquecimento-solar-reservatorios.jpg','images/farol-itatiba-casa-de-maquinas-boiler.jpg','images/farol-itatiba-coletores-solares.jpg','images/farol-itatiba-banheiro-isometrico.jpg','images/farol-itatiba-drenagem-pluvial.jpg'] }, 
   {
     nome: 'Residência AS',
     loc: 'Ipirá, BA',
@@ -936,6 +936,8 @@ const projetos = [ { nome: 'Projeto Farol', loc: 'Itatiba, SP', desc: 'Residênc
     imgs: [], emConstrucao: true
   }
 ];
+// Projetos sem imagem ficam ocultos até ter material
+const projetos = projetosTodos.filter(function(p){ return !p.emConstrucao; });
 // ── CARROSSEL ─────────────────────────────────────────────────────────────────
 let carPage = 0;
 const PER_PAGE = 3;
