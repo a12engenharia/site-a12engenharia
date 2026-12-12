@@ -210,7 +210,7 @@ PUBLICOS = [
 
 ESTADOS = ["São Paulo", "Rio de Janeiro", "Minas Gerais", "Santa Catarina", "Rio Grande do Sul", "Pará", "Pernambuco", "Bahia"]
 CIDADES = ["São José dos Campos/SP", "Jacareí/SP", "Caçapava/SP", "Monteiro Lobato/SP", "Paraibuna/SP", "Caraguatatuba/SP",
-           "Ubatuba/SP", "Guarulhos/SP", "Campinas/SP", "Paraty/RJ", "Lagoa Santa/MG", "Manhuaçu/MG",
+           "Ubatuba/SP", "Guarulhos/SP", "Campinas/SP", "Itatiba/SP", "Paraty/RJ", "Lagoa Santa/MG", "Manhuaçu/MG",
            "Faxinal dos Guedes/SC", "Veranópolis/RS", "Recife/PE", "Ipirá/BA"]
 NUMEROS = [("2020", "", "Início da empresa"), ("19", "+", "Projetos BIM entregues"),
            (str(len(ESTADOS)), "", "Estados atendidos"), (str(len(CIDADES)), "+", "Cidades atendidas")]
@@ -235,7 +235,7 @@ FAQ = [
         ("Como recebo a proposta de orçamento?", "Envie o projeto arquitetônico pelo WhatsApp, por e-mail ou pelo formulário de contato e receba uma proposta detalhada por disciplina em até 24 horas, sem compromisso."),
         ("O atendimento é presencial ou remoto?", "100% remoto. A A12 Engenharia atende clientes em todo o Brasil por videoconferência, com entregas digitais em PDF e IFC. Não há custo de deslocamento nem de visita técnica."),
         ("Vocês trabalham em regime white label?", "Sim. Para engenheiros e escritórios que precisam subcontratar disciplinas, entregamos os projetos com a sua marca, sem interferência na sua relação com o cliente final."),
-        ("Em quais estados vocês já atuaram?", "Já entregamos projetos em São Paulo, Rio de Janeiro, Minas Gerais, Santa Catarina, Rio Grande do Sul, Pará, Pernambuco e Bahia, em mais de 16 cidades, e atendemos todo o território nacional."),
+        ("Em quais estados vocês já atuaram?", "Já entregamos projetos em São Paulo, Rio de Janeiro, Minas Gerais, Santa Catarina, Rio Grande do Sul, Pará, Pernambuco e Bahia, em mais de 17 cidades, e atendemos todo o território nacional."),
     ]),
     ("Prazos e entregas", [
         ("Qual o prazo médio de entrega dos projetos?", "Projetos residenciais simples ficam prontos entre 10 e 20 dias úteis. Projetos multifamiliares e comerciais levam entre 20 e 40 dias úteis, dependendo da complexidade e das disciplinas contratadas."),
