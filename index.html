@@ -85,7 +85,7 @@
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -418,54 +418,98 @@ footer{background:#0d1525;border-top:1px solid rgba(206,169,74,.25);padding:36px
 #lbImgEl{width:auto!important;max-width:100%;height:auto!important;max-height:64vh;object-fit:contain!important;margin:0 auto}
 @media(max-width:768px){#lbImg,#lbImgEl{max-height:50vh!important}#lbImg{min-height:160px}#lbPrev,#lbNext{top:auto!important;bottom:16px;transform:none!important}}
 </style>
-<style id="tema-claro">
-/* ===== Tema claro nas seções de conteúdo ===== */
-#servicos,#paraquem,#portfolio,#clientes,#sobre,#faq{
-  --white:#0d1525;--text:#1b2433;--body:#4a5567;
-  --bege:#ffffff;--bege2:#f7f4ee;--bege3:#e7e1d4;--navy2:#f2eee5;
-  --gold:#a8822a;--orange:#a8822a;--orange2:#8a6a1f;
-  --border:rgba(13,21,37,.09);--border2:rgba(168,130,42,.55);
-  color:var(--text)
-}
-#servicos{background:#f7f4ee!important;border-color:rgba(13,21,37,.06)!important}
-#paraquem{background:#ffffff!important}
-#portfolio{background:#f7f4ee!important;border-color:rgba(13,21,37,.06)!important}
-#clientes{background:#ffffff!important}
-#sobre{background:#f7f4ee!important}
+<style id="tema-tecnico">
+/* ===== Tema técnico: branco + cinza frio, um só azul-marinho, dourado como detalhe ===== */
+:root{--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--navy3:#0d1525;--nav-bg:#0d1525}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.02em}
+
+/* seções escuras: todas no mesmo azul */
+nav{background:#0d1525!important}
+#processo,#atuacao{background:#0d1525!important;border:0!important}
+#atuacao .atu-card{background:#14203a!important}
+.cta-wrap{background:#ffffff!important}
+footer{background:#0d1525!important}
+
+/* seções claras */
+#servicos,#paraquem,#portfolio,#clientes,#sobre,#faq,#depoimentos{
+  --white:#0d1525;--text:#1c2534;--body:#4b5565;
+  --bege:#ffffff;--bege2:#f4f6f9;--bege3:#e3e7ee;--navy2:#f4f6f9;
+  --gold:#a98128;--orange:#a98128;--orange2:#8c6a1e;
+  --border:rgba(13,21,37,.08);--border2:rgba(169,129,40,.5);
+  color:var(--text);border:0!important}
+#servicos{background:#ffffff!important}
+#paraquem{background:#f4f6f9!important}
+#portfolio{background:#ffffff!important}
+#clientes{background:#f4f6f9!important}
+#sobre{background:#ffffff!important}
+#depoimentos{background:#f4f6f9!important}
 #faq{background:#ffffff!important}
 
-/* textos que eram cinza-claro fixo */
-#servicos .srv-card p,#paraquem .pq-bottom p,#portfolio .port-body p,#sobre .sobre-text p,
-#faq .faq-a-inner,#servicos .s-lead,#paraquem .s-lead,#portfolio .s-lead,#clientes .s-lead,#faq .s-lead,#sobre .s-lead{color:#4a5567!important}
-#sobre .sobre-nome{color:#1b2433!important}
+/* textos */
+#servicos .srv-card p,#paraquem .pq-bottom p,#portfolio .port-body p,#sobre .sobre-text p,#faq .faq-a-inner,
+#servicos .s-lead,#paraquem .s-lead,#portfolio .s-lead,#clientes .s-lead,#faq .s-lead,#depoimentos .s-lead{color:#4b5565!important}
+#sobre .sobre-nome{color:#1c2534!important}
+#sobre .sobre-crea{color:#6b7484!important}
 #sobre .sobre-text strong{color:#0d1525!important}
 #faq .faq-q{color:#0d1525!important}
-#faq .faq-a-inner{border-top-color:rgba(13,21,37,.07)!important}
+#faq .faq-a-inner{border-top-color:rgba(13,21,37,.06)!important}
 
-/* cartões: brancos com sombra suave */
-#servicos .srv-card,#portfolio .port-card,#faq .faq-item,#paraquem .pq-card{
-  background:#fff;border-color:rgba(13,21,37,.08)!important;box-shadow:0 1px 2px rgba(13,21,37,.04),0 6px 20px rgba(13,21,37,.05)}
-#servicos .srv-card:hover,#portfolio .port-card:hover,#paraquem .pq-card:hover{
-  border-color:rgba(168,130,42,.45)!important;box-shadow:0 10px 32px rgba(13,21,37,.10)}
-#servicos .srv-tag,#portfolio .port-disc{background:#f7f4ee;border-color:#e7e1d4;color:#1b2433}
-#paraquem .pq-top{background:#0d1525}
-#paraquem .pq-top h3{color:#fff!important}
-#paraquem .pq-bottom{background:#fff}
-#portfolio .port-thumb{background:#e9e4d8}
-#portfolio .port-placeholder{background:#fff;border-color:rgba(168,130,42,.35)}
-#portfolio .btn-navy{background:#0d1525;color:#fff;border-color:#0d1525}
-#portfolio .btn-navy:hover{background:#1e2d45;color:#fff}
-#clientes .logos-grid{background:rgba(13,21,37,.07);border-color:rgba(13,21,37,.08)}
-#clientes .logo-slot{background:#fff}
-#clientes .logo-slot:hover{background:#f7f4ee}
-#sobre .sobre-photo{box-shadow:0 16px 40px rgba(13,21,37,.18)}
+/* cartões: brancos, borda fina, sombra discreta */
+#servicos .srv-card,#portfolio .port-card,#paraquem .pq-card,#depoimentos .depo-card{
+  background:#fff!important;border:1px solid #e3e7ee!important;border-radius:12px!important;
+  box-shadow:0 1px 2px rgba(13,21,37,.04)!important}
+#paraquem .pq-card,#depoimentos .depo-card{background:#fff!important}
+#servicos .srv-card:hover,#portfolio .port-card:hover,#paraquem .pq-card:hover,#depoimentos .depo-card:hover{
+  border-color:#cfd5df!important;box-shadow:0 12px 32px rgba(13,21,37,.08)!important;transform:translateY(-2px)}
+#faq .faq-item{background:#f4f6f9!important;border:1px solid transparent!important;border-radius:10px!important}
+#faq .faq-item:hover{border-color:#e3e7ee!important}
+
+/* menos etiquetas */
+#servicos .srv-tags{display:none}
+#portfolio .port-disc:nth-child(n+5){display:none}
+#servicos .srv-tag,#portfolio .port-disc{background:#f4f6f9;border:0;color:#4b5565;font-weight:600;letter-spacing:.03em}
+
+/* quem atendemos: cartão claro com detalhe dourado no topo */
+#paraquem .pq-top{background:#fff!important;padding-bottom:8px!important;border-top:3px solid #a98128}
+#paraquem .pq-top h3{color:#0d1525!important}
+#paraquem .pq-top svg{stroke:#a98128!important}
+#paraquem .pq-bottom{background:#fff!important;padding-top:8px!important}
+
+/* portfólio */
+#portfolio .port-thumb{background:#eef1f5}
 #portfolio .port-thumb img{opacity:1!important}
-#portfolio .port-badge{color:#e2c06a!important;background:rgba(13,21,37,.88)!important;border-color:rgba(206,169,74,.4)!important}
-#portfolio .port-3d span{background:rgba(13,21,37,.85)!important;color:#e2c06a!important;border-color:rgba(206,169,74,.4)!important}
-#sobre .norma{background:rgba(168,130,42,.08);border-color:rgba(168,130,42,.35);color:#8a6a1f}
-.srv-more{color:#a8822a}
-/* botão dourado com texto escuro: mais contraste */
+#portfolio .port-badge{color:#fff!important;background:rgba(13,21,37,.82)!important;border:0!important;letter-spacing:.06em}
+#portfolio .port-3d span{background:rgba(13,21,37,.82)!important;color:#fff!important;border:0!important}
+#portfolio .btn-navy{background:#0d1525!important;color:#fff!important;border-color:#0d1525!important}
+#portfolio .btn-navy:hover{background:#1e2d45!important}
+
+/* clientes */
+#clientes .logos-grid{background:#e3e7ee;border-color:#e3e7ee;border-radius:12px}
+#clientes .logo-slot{background:#fff}
+#clientes .logo-slot:hover{background:#fafbfc}
+
+/* sobre */
+#sobre .sobre-photo{box-shadow:0 20px 48px rgba(13,21,37,.16)}
+#sobre .sobre-photo-frame{border-color:rgba(169,129,40,.35)}
+#sobre .norma{background:#f4f6f9;border:0;color:#4b5565}
+
+/* depoimentos */
+#depoimentos .depo-text{color:#3b4454!important;font-style:normal!important}
+#depoimentos .depo-autor strong{color:#0d1525!important}
+#depoimentos .depo-autor span{color:#6b7484!important}
+#depoimentos .depo-stars{color:#c9a03e!important}
+
+/* chamada final: bloco azul em fundo branco */
+.cta-box{background:#0d1525!important;border:0!important;box-shadow:0 24px 60px rgba(13,21,37,.18)}
+.cta-box-text h2{color:#fff!important}
+.cta-box-text p{color:rgba(232,237,242,.75)!important}
+
+/* botões e detalhes */
 .btn-orange{color:#0d1525!important}
+.srv-more{color:#a98128}
+.s-tag{letter-spacing:.14em}
+#depoimentos .depo-grid{margin-top:40px}
 </style>
 </head>
 <body>
