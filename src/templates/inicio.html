@@ -4,8 +4,8 @@
   <img class="hero2-img" src="/images/hero-residencia-vp.jpg" alt="Modelo BIM da Residência VP em Paraibuna/SP, com estrutura e instalações compatibilizadas" width="1400" height="788" fetchpriority="high">
   <div class="wrap hero2-conteudo">
     <span class="olho">A12 Engenharia · Projetos complementares em BIM</span>
-    <h1>Centralização. Compatibilização. <em>Visão técnica integrada.</em></h1>
-    <p class="lead">Projetos elétrico, hidrossanitário e estrutural desenvolvidos no mesmo modelo, por um único escritório, para obras em todo o Brasil.</p>
+    <h1>Arquitetura excepcional exige <em>engenharia à&nbsp;altura.</em></h1>
+    <p class="lead">Projetos estrutural, elétrico e hidrossanitário desenvolvidos em BIM, compatibilizados com o projeto arquitetônico.</p>
     <div class="acoes">
       <a class="btn btn-dourado" href="/contato">Solicite um orçamento</a>
       <a class="btn btn-vazado" href="/portfolio">Ver projetos</a>
@@ -14,12 +14,27 @@
   </div>
 </section>
 
-<section class="secao">
+<section class="secao manifesto">
+  <div class="wrap">
+    <div class="manifesto-topo">
+      <span class="olho">A diferença</span>
+      <h2>O traço do arquiteto, <em>preservado em cada detalhe da obra.</em></h2>
+      <p>Um bom projeto de arquitetura merece chegar ao canteiro exatamente como foi concebido. Por isso desenvolvemos todas as disciplinas no mesmo modelo, e cada uma é verificada contra as demais antes da execução. Vigas, tubulações e eletrodutos encontram seu lugar no projeto, não na obra.</p>
+    </div>
+    <div class="pilares">
+      <div><span class="pilar-n">01</span><h3>Um único escritório</h3><p>Estrutura, elétrica e hidrossanitário sob a mesma responsabilidade técnica, sem ruído entre projetistas.</p></div>
+      <div><span class="pilar-n">02</span><h3>Compatibilização em BIM</h3><p>Interferências identificadas e resolvidas no modelo, antes de se tornarem retrabalho e custo.</p></div>
+      <div><span class="pilar-n">03</span><h3>Respeito ao projeto</h3><p>Soluções de engenharia pensadas para preservar a intenção arquitetônica, e não para impor-se a ela.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao cinza">
   <div class="wrap atuacao">
     <div>
-      <span class="olho">Onde já atuamos</span>
-      <h2>Projetos entregues de norte a sul do Brasil</h2>
-      <p class="sub">Atendimento 100% online, com o mesmo padrão técnico em qualquer estado.</p>
+      <span class="olho">Presença</span>
+      <h2>Projetos entregues em {{ estados|length }} estados brasileiros.</h2>
+      <p class="sub">Atendimento remoto, com o mesmo rigor técnico em cada projeto, onde quer que ele esteja.</p>
       <div class="nums">
         <div><strong>{{ total_projetos }}<small>+</small></strong><span>projetos entregues</span></div>
         <div><strong>{{ cidades|length }}</strong><span>cidades atendidas</span></div>
@@ -38,23 +53,23 @@
   </div>
 </section>
 
+<section class="secao">
+  <div class="wrap">
+    <div class="cabeca-secao"><span class="olho">Como funciona</span><h2>Do primeiro contato à entrega.</h2><p>Um processo claro, com escopo, prazo e investimento definidos desde o início.</p></div>
+    <div class="passos seis">{% for t,d in processo %}<div class="passo"><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+
 <section class="secao cinza">
   <div class="wrap">
-    <div class="cabeca-secao"><span class="olho">Como funciona</span><h2>Do contato à entrega</h2><p>Um processo simples, com prazo e valor definidos desde o início.</p></div>
-    <div class="passos seis">{% for t,d in processo %}<div class="passo"><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+    <div class="cabeca-secao"><span class="olho">Entregáveis</span><h2>O que você recebe.</h2><p>Documentação completa para executar, orçar e aprovar a obra com segurança.</p></div>
+    <div class="grade g3">{% for ic,t,d in entregaveis %}<div class="cartao entregavel">{{ m.icone(ic) }}<h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
   </div>
 </section>
 
 <section class="secao">
   <div class="wrap">
-    <div class="cabeca-secao"><span class="olho">Entregáveis</span><h2>O que você recebe</h2><p>Cada projeto sai completo, com tudo o que a obra, a compra de materiais e a aprovação precisam.</p></div>
-    <div class="grade g3">{% for ic,t,d in entregaveis %}<div class="cartao entregavel">{{ m.icone(ic) }}<h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
-  </div>
-</section>
-
-<section class="secao cinza">
-  <div class="wrap">
-    <div class="cabeca-secao centro"><span class="olho">Depoimentos</span><h2>O que dizem nossos clientes</h2><div style="margin-top:20px">{{ m.selo_google() }}</div></div>
+    <div class="cabeca-secao centro"><span class="olho">Depoimentos</span><h2>A confiança de quem já projetou conosco.</h2><div style="margin-top:20px">{{ m.selo_google() }}</div></div>
     <div class="grade g3">{% for d in depoimentos[:3] %}{{ m.depoimento(d) }}{% endfor %}</div>
   </div>
 </section>
