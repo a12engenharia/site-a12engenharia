@@ -759,7 +759,7 @@ footer{background:#0d1525;border-top:1px solid rgba(206,169,74,.25);padding:36px
 
 <script>
 // ── DADOS DOS PROJETOS ────────────────────────────────────────────────────────
-const projetos = [
+const projetosTodos = [
   {
     nome: 'Residência AS',
     loc: 'Ipirá, BA',
@@ -887,6 +887,8 @@ const projetos = [
     imgs: [], emConstrucao: true
   }
 ];
+// Projetos sem imagem ficam ocultos até ter material
+const projetos = projetosTodos.filter(function(p){ return !p.emConstrucao; });
 // ── CARROSSEL ─────────────────────────────────────────────────────────────────
 let carPage = 0;
 const PER_PAGE = 3;
