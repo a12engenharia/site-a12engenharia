@@ -35,7 +35,7 @@
     <ul class="lista-check">
       <li>Um único ponto de contato técnico para todas as disciplinas</li>
       <li>Compatibilização feita no modelo 3D, antes da obra</li>
-      <li>Quantitativos de materiais e memoriais em todas as entregas</li>
+      <li>Lista de materiais, memorial descritivo, ART e nota fiscal em todas as entregas</li>
       <li>Pranchas em PDF e modelo em IFC, formato aberto</li>
       <li>Projetos conforme as normas ABNT de cada disciplina</li>
       <li>Atendimento 100% online para todo o Brasil</li>
@@ -43,10 +43,17 @@
   </div>
 </section>
 
+<section class="secao cinza">
+  <div class="wrap">
+    <div class="cabeca-secao"><span class="olho">Entregáveis</span><h2>O que você recebe</h2></div>
+    <div class="grade g3">{% for ic,t,d in entregaveis %}<div class="cartao entregavel">{{ m.icone(ic) }}<h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+
 <section class="secao azul">
   <div class="wrap">
     <div class="cabeca-secao"><span class="olho">Como trabalhamos</span><h2>Do contato à entrega final</h2></div>
-    <div class="passos">{% for t,d in processo %}<div class="passo"><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+    <div class="passos seis">{% for t,d in processo %}<div class="passo"><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
   </div>
 </section>
 <div style="height:96px"></div>

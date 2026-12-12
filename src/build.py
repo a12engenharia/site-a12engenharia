@@ -37,7 +37,7 @@ def ler_artigos():
 
 artigos = ler_artigos()
 
-comum = dict(base=C.BASE, empresa=C.EMPRESA, wpp=C.WPP, servicos=servicos, icones=C.ICONES, nomes_disc=NOMES_DISC,
+comum = dict(entregaveis=C.ENTREGAVEIS, base=C.BASE, empresa=C.EMPRESA, wpp=C.WPP, servicos=servicos, icones=C.ICONES, nomes_disc=NOMES_DISC,
              ano=hoje.year, versao=hoje.strftime("%Y%m%d"), jsonld=[])
 
 ORG = {"@context": "https://schema.org", "@type": ["ProfessionalService", "LocalBusiness"], "@id": C.BASE + "/#empresa",

@@ -121,6 +121,11 @@ ICONES = {
     "climatizacao": '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>',
     "bim": '<path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
     "check": '<path d="M20 6 9 17l-5-5"/>',
+    "pdf": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+    "lista": '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+    "memorial": '<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/>',
+    "art": '<circle cx="12" cy="9" r="6"/><path d="M9 14.5 8 22l4-2 4 2-1-7.5"/><path d="m9.5 9 1.8 1.8L14.5 7.5"/>',
+    "nf": '<path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
 }
 
 def carregar_servicos():
@@ -141,10 +146,21 @@ def carregar_servicos():
     return base
 
 PROCESSO = [
-    ("Briefing", "Você envia o projeto arquitetônico pelo WhatsApp, e-mail ou pelo formulário do site."),
+    ("Briefing", "Você envia o projeto arquitetônico e as informações da obra pelo site, WhatsApp ou e-mail."),
     ("Proposta em 24h", "Analisamos e enviamos uma proposta detalhada por disciplina, com prazo e valor definidos desde o início."),
-    ("Modelagem BIM", "Desenvolvemos todos os sistemas em Revit. Você acompanha e aprova em etapas."),
-    ("Entrega final", "Pranchas em PDF, modelo IFC, quantitativos e memoriais, prontos para aprovação e execução."),
+    ("Aprovação e contrato", "Com a proposta aprovada, formalizamos o contrato e combinamos o cronograma de entregas."),
+    ("Desenvolvimento em BIM", "Modelamos a estrutura primeiro e, sobre ela, as instalações, tudo em Revit e no mesmo modelo."),
+    ("Revisões e compatibilização", "Você acompanha e aprova em etapas. As interferências são resolvidas no modelo, antes da obra."),
+    ("Entrega final", "Projeto em PDF, modelo IFC, lista de materiais, memorial descritivo, ART e nota fiscal."),
+]
+
+ENTREGAVEIS = [
+    ("pdf", "Projeto em PDF", "Pranchas completas, prontas para aprovação, impressão e execução."),
+    ("bim", "Modelo IFC", "O modelo 3D em formato aberto, para compatibilizar em qualquer software BIM."),
+    ("lista", "Lista de materiais", "Quantitativo de todos os materiais do projeto, em PDF, para comprar e orçar."),
+    ("memorial", "Memorial descritivo", "Critérios, especificações e informações técnicas que orientam a execução."),
+    ("art", "ART", "Anotação de Responsabilidade Técnica registrada no CREA para cada projeto."),
+    ("nf", "Nota fiscal", "Todos os serviços são faturados com nota fiscal."),
 ]
 
 PUBLICOS = [
@@ -181,7 +197,8 @@ FAQ = [
     ]),
     ("Prazos e entregas", [
         ("Qual o prazo médio de entrega dos projetos?", "Projetos residenciais simples ficam prontos entre 10 e 20 dias úteis. Projetos multifamiliares e comerciais levam entre 20 e 40 dias úteis, dependendo da complexidade e das disciplinas contratadas."),
-        ("O que eu recebo na entrega?", "Pranchas em PDF prontas para aprovação e execução, o modelo em IFC para coordenação BIM, quantitativos de materiais e memoriais técnicos."),
+        ("O que eu recebo na entrega?", "O projeto em PDF, pronto para aprovação e execução; o modelo em IFC para coordenação BIM; a lista de materiais em PDF; o memorial descritivo; a ART registrada no CREA; e a nota fiscal do serviço."),
+        ("Vocês emitem nota fiscal e ART?", "Sim. Todos os serviços são faturados com nota fiscal, e cada projeto tem a sua ART registrada no CREA."),
         ("Vocês entregam em IFC para coordenação BIM?", "Sim. Todos os projetos são entregues em IFC, formato aberto que permite a compatibilização em qualquer software BIM do mercado, além do PDF."),
     ]),
     ("Disciplinas e normas", [

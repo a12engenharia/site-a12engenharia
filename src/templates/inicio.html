@@ -64,23 +64,24 @@
 <section class="secao cinza">
   <div class="wrap">
     <div class="cabeca-secao"><span class="olho">Como trabalhamos</span><h2>Do contato à entrega final</h2><p>Um processo simples e documentado. Você envia o projeto e nós cuidamos do resto.</p></div>
-    <div class="passos">{% for t,d in processo %}<div class="passo"><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+    <div class="passos seis">{% for t,d in processo %}<div class="passo"><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
   </div>
 </section>
 
 <section class="secao">
+  <div class="wrap">
+    <div class="cabeca-secao"><span class="olho">Entregáveis</span><h2>O que você recebe</h2><p>Cada projeto sai completo, com tudo o que a obra, a compra de materiais e a aprovação precisam.</p></div>
+    <div class="grade g3">{% for ic,t,d in entregaveis %}<div class="cartao entregavel">{{ m.icone(ic) }}<h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="secao cinza">
   <div class="wrap">
     <div class="cabeca-secao centro"><span class="olho">Depoimentos</span><h2>O que dizem nossos clientes</h2></div>
     <div class="grade g3">{% for d in depoimentos[:3] %}{{ m.depoimento(d) }}{% endfor %}</div>
   </div>
 </section>
 
-<section class="secao cinza">
-  <div class="wrap">
-    <div class="cabeca-secao centro"><span class="olho">Confiança</span><h2>Quem já trabalha com a A12</h2></div>
-    <div class="logos">{% for src,alt in logos %}<div><img src="{{ src }}" alt="{{ alt }}" loading="lazy"></div>{% endfor %}</div>
-  </div>
-</section>
 
 {% if artigos %}
 <section class="secao">
