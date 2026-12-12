@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}
+{% block conteudo %}
+{{ m.cabeca([('Portfólio','/portfolio'),('Modelos 3D',None)], 'Modelos 3D dos nossos projetos', 'Todo projeto da A12 nasce num modelo BIM. Aqui você explora alguns deles em três dimensões: gire, aproxime e veja como as instalações e a estrutura se encaixam.', 'Projetos em 3D') }}
+<section class="secao">
+  <div class="wrap">
+    <div style="margin-bottom:56px">{{ m.viewer(modelos[0]) }}<p class="nota-3d">{{ modelos[0].texto }}</p></div>
+    <div class="grade g2">
+      {% for mod in modelos[1:] %}
+      <div>{{ m.viewer(mod) }}<p class="nota-3d">{{ mod.texto }}</p></div>
+      {% endfor %}
+    </div>
+    <p style="margin-top:44px">Os modelos abrem pelo Sketchfab. Para ver em tela cheia, use o botão de expandir no canto do visualizador. Veja também todos os modelos no <a class="link-seta" href="https://sketchfab.com/A12Engenharia" target="_blank" rel="noopener">perfil da A12 no Sketchfab →</a></p>
+  </div>
+</section>
+{% endblock %}

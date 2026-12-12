@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}
+{% block conteudo %}
+{{ m.cabeca([('Contato',None)], 'Solicite uma proposta', 'Conte um pouco sobre a sua obra. A proposta detalhada por disciplina chega em até 24 horas, sem compromisso.', 'Contato') }}
+<section class="secao">
+  <div class="wrap lateral">
+    <form class="form" id="form-orcamento" onsubmit="return enviar(event)">
+      <div><label for="nome">Nome</label><input id="nome" name="Nome" required autocomplete="name"></div>
+      <div><label for="empresa">Empresa ou escritório</label><input id="empresa" name="Empresa" autocomplete="organization"></div>
+      <div><label for="perfil">Você é</label><select id="perfil" name="Perfil"><option>Arquiteto(a) ou escritório de arquitetura</option><option>Construtora ou incorporadora</option><option>Engenheiro(a) ou calculista</option><option>Proprietário(a) da obra</option><option>Outro</option></select></div>
+      <div><label for="cidade">Cidade e estado da obra</label><input id="cidade" name="Cidade da obra" placeholder="Ex.: Campinas/SP"></div>
+      <div><label for="tipo">Tipo de obra</label><select id="tipo" name="Tipo de obra"><option>Residência unifamiliar</option><option>Condomínio ou multifamiliar</option><option>Comercial</option><option>Industrial</option><option>Reforma ou ampliação</option></select></div>
+      <div><label for="area">Área construída aproximada (m²)</label><input id="area" name="Área (m²)" inputmode="numeric" placeholder="Ex.: 250"></div>
+      <div class="cheio"><label>Disciplinas de interesse</label>
+        <div class="marcar">{% for s in servicos %}<label><input type="checkbox" name="disc" value="{{ s.nome }}">{{ s.nome|replace('Projeto ','')|replace('de ','') }}</label>{% endfor %}<label><input type="checkbox" name="disc" value="Modelagem BIM">Modelagem BIM</label></div>
+      </div>
+      <div class="cheio"><label for="msg">Conte mais sobre o projeto</label><textarea id="msg" name="Mensagem" placeholder="Prazo desejado, etapa em que está o projeto arquitetônico, detalhes importantes..."></textarea></div>
+      <div class="cheio" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-azul" type="submit">Enviar pelo WhatsApp</button>
+        <button class="btn btn-contorno" type="button" onclick="enviar(event,'email')">Enviar por e-mail</button>
+      </div>
+      <p class="obs cheio">Depois de enviar, anexe o projeto arquitetônico (PDF ou DWG) na conversa ou no e-mail.</p>
+    </form>
+    <aside class="caixa">
+      <h3>Fale direto com a gente</h3>
+      <ul class="contato-info">
+        <li><small>WhatsApp</small><a href="{{ wpp }}" target="_blank" rel="noopener">{{ empresa.telefone }}</a></li>
+        <li><small>E-mail</small><a href="mailto:{{ empresa.email }}">{{ empresa.email }}</a></li>
+        <li><small>Horário</small><span>{{ empresa.horario|join(' · ') }}</span></li>
+        <li><small>Sede</small><span>{{ empresa.cidade }} · atendimento online para todo o Brasil</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+function enviar(e,via){
+  e.preventDefault();
+  var f=document.getElementById('form-orcamento');
+  if(!f.reportValidity())return false;
+  var linhas=['Olá! Vim pelo site da A12 Engenharia e gostaria de uma proposta.',''];
+  f.querySelectorAll('input:not([type=checkbox]),select,textarea').forEach(function(c){if(c.value.trim())linhas.push('*'+c.name+':* '+c.value.trim())});
+  var d=[].slice.call(f.querySelectorAll('input[name=disc]:checked')).map(function(c){return c.value});
+  if(d.length)linhas.push('*Disciplinas:* '+d.join(', '));
+  var txt=linhas.join('\n');
+  if(via==='email'){location.href='mailto:{{ empresa.email }}?subject='+encodeURIComponent('Pedido de proposta pelo site')+'&body='+encodeURIComponent(txt.replace(/\*/g,''));}
+  else{window.open('https://api.whatsapp.com/send/?phone={{ empresa.tel_link }}&text='+encodeURIComponent(txt),'_blank');}
+  return false;
+}
+</script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}
+{% block conteudo %}
+{{ m.cabeca([('FAQ',None)], 'Perguntas frequentes', 'As dúvidas mais comuns de arquitetos, engenheiros e construtoras antes de contratar. Não encontrou a sua? Fale com a gente.', 'Dúvidas') }}
+<section class="secao">
+  <div class="wrap lateral">
+    <div>
+      {% for grupo, itens in faq %}
+      <div class="faq-grupo"><h2>{{ grupo }}</h2>
+        {% for q,a in itens %}<details{% if loop.first and loop.index0==0 and grupo==faq[0][0] %} open{% endif %}><summary>{{ q }}</summary><div class="resp">{{ a }}</div></details>{% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    <aside class="caixa">
+      <h3>Ainda com dúvida?</h3>
+      <p>Respondemos rápido pelo WhatsApp, em horário comercial.</p>
+      <a class="btn btn-azul" href="{{ wpp }}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn btn-contorno" style="margin-top:10px" href="/contato">Enviar mensagem</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

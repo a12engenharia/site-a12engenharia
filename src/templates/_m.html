@@ -1,0 +1,51 @@
+{% macro icone(nome) %}<span class="icone"><svg viewBox="0 0 24 24">{{ icones[nome]|safe }}</svg></span>{% endmacro %}
+
+{% macro viewer(m, legenda=True) %}
+<div class="viewer">
+  <img src="{{ m.thumb }}" alt="Modelo 3D: {{ m.nome }}, {{ m.local }}" loading="lazy">
+  <button type="button" data-embed="{{ m.embed }}" data-titulo="Modelo 3D: {{ m.nome }}" aria-label="Abrir modelo 3D de {{ m.nome }}">
+    <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+    <span>Explorar em 3D</span>
+    {% if legenda %}<span class="legenda"><strong>{{ m.nome }}</strong><span>{{ m.local }}</span></span>{% endif %}
+  </button>
+</div>
+{% endmacro %}
+
+{% macro cartao_projeto(p, nomes_disc) %}
+<a class="proj" href="/portfolio/{{ p.slug }}" data-disc="{{ p.disciplinas|join(' ') }}{% if p.modelo %} 3d{% endif %}">
+  <div class="capa"><img src="{{ p.capa }}" alt="{{ p.nome }}, {{ p.local }}" loading="lazy">{% if p.modelo %}<span class="selo-3d">3D</span>{% endif %}</div>
+  <div class="corpo">
+    <span class="local">{{ p.local }}</span>
+    <h3>{{ p.nome }}</h3>
+    <div class="disc">{% for d in p.disciplinas %}<span class="chip">{{ nomes_disc[d] }}</span>{% endfor %}</div>
+  </div>
+</a>
+{% endmacro %}
+
+{% macro cartao_artigo(a) %}
+<a class="cartao artigo-card" href="/artigos/{{ a.slug }}">
+  {{ icone('bim') }}
+  <h3>{{ a.titulo }}</h3>
+  <p>{{ a.resumo }}</p>
+  <span class="artigo-meta"><span>{{ a.data_br }}</span><span>{{ a.leitura }} min de leitura</span></span>
+</a>
+{% endmacro %}
+
+{% macro depoimento(d) %}
+<figure class="depo">
+  <div class="estrelas" aria-label="5 estrelas">★★★★★</div>
+  <blockquote>“{{ d.texto }}”</blockquote>
+  <figcaption class="autor"><span class="av">{% if d.foto %}<img src="{{ d.foto }}" alt="" loading="lazy">{% else %}{{ d.nome[0] }}{% endif %}</span><span><strong>{{ d.nome }}</strong><span>{{ d.quem }}</span></span></figcaption>
+</figure>
+{% endmacro %}
+
+{% macro cabeca(trilha, titulo, lead=None, olho=None) %}
+<section class="cabeca-pagina">
+  <div class="wrap">
+    <nav class="trilha" aria-label="Você está em"><a href="/">Início</a>{% for n,u in trilha %} › {% if u %}<a href="{{ u }}">{{ n }}</a>{% else %}{{ n }}{% endif %}{% endfor %}</nav>
+    {% if olho %}<span class="olho">{{ olho }}</span>{% endif %}
+    <h1>{{ titulo }}</h1>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+  </div>
+</section>
+{% endmacro %}

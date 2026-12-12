@@ -1,0 +1,106 @@
+[
+ {
+  "slug": "projeto-eletrico",
+  "nome": "Projeto Elétrico",
+  "title": "Projeto Elétrico Residencial e Comercial em BIM | A12 Engenharia",
+  "desc": "Projeto elétrico de baixa tensão residencial e comercial em BIM (Revit), conforme NBR 5410, com quantitativos e memorial técnico. Atendimento online para todo o Brasil e proposta em 24h.",
+  "h1": "Projeto elétrico residencial e comercial em BIM",
+  "intro": "Desenvolvemos o projeto elétrico de baixa tensão da sua obra totalmente modelado em BIM, compatibilizado com a arquitetura, a estrutura e as demais instalações. Você recebe pranchas prontas para aprovação e execução, além do modelo IFC para coordenação.",
+  "inclui": [
+   "Distribuição de circuitos, quadros e dimensionamento de condutores e proteções",
+   "Iluminação, tomadas de uso geral e específico",
+   "Infraestrutura de VDI (voz, dados e imagem)",
+   "Infraestrutura de CFTV residencial",
+   "Quantitativo de materiais e memorial técnico em todas as entregas",
+   "Entrega em PDF e IFC"
+  ],
+  "normas": "Projeto desenvolvido conforme a ABNT NBR 5410 (instalações elétricas de baixa tensão)."
+ },
+ {
+  "slug": "projeto-hidrossanitario",
+  "nome": "Projeto Hidrossanitário",
+  "title": "Projeto Hidrossanitário em BIM: Água, Esgoto, Pluvial e Piscinas | A12 Engenharia",
+  "desc": "Projeto hidrossanitário em BIM: água fria e quente, aquecimento solar e boiler, esgoto, águas pluviais, piscinas e reúso de água da chuva. Conforme NBR 5626. Atendimento online em todo o Brasil.",
+  "h1": "Projeto hidrossanitário em BIM",
+  "intro": "Projetamos todas as instalações hidráulicas e sanitárias da edificação em BIM, compatibilizadas com a estrutura e a arquitetura para evitar furos improvisados, interferências e retrabalho na obra.",
+  "inclui": [
+   "Água fria e água quente",
+   "Aquecimento solar e boiler",
+   "Esgoto sanitário e ventilação",
+   "Drenagem de águas pluviais",
+   "Piscinas convencionais e com borda infinita",
+   "Reaproveitamento de água da chuva e tratamento de esgoto",
+   "Quantitativo de materiais, memorial e entrega em PDF e IFC"
+  ],
+  "normas": "Projeto desenvolvido conforme as normas ABNT aplicáveis, como a NBR 5626 (água fria e quente), a NBR 8160 (esgoto sanitário) e a NBR 10844 (águas pluviais).",
+  "destaque": {
+   "titulo": "Projeto em destaque: Projeto Farol, Itatiba/SP",
+   "texto": "Residência com projeto hidrossanitário completo em BIM: água fria e quente com aquecimento solar, boiler e anel de recirculação, esgoto e ventilação, drenagem pluvial com cisterna enterrada e reúso de água da chuva para irrigação. Cada banheiro foi detalhado em vistas isométricas para a obra executar sem dúvidas.",
+   "imgs": [
+    [
+     "farol-itatiba-hidrossanitario-bim-visao-geral.jpg",
+     "Visão geral em 3D do projeto hidrossanitário da residência em Itatiba/SP",
+     "Visão geral das instalações hidrossanitárias modeladas em BIM"
+    ],
+    [
+     "farol-itatiba-aquecimento-solar-reservatorios.jpg",
+     "Reservatórios, boiler e sistema de aquecimento solar em 3D",
+     "Sistema de aquecimento solar com reservatórios e boiler"
+    ],
+    [
+     "farol-itatiba-banheiro-isometrico.jpg",
+     "Vista isométrica das instalações de água fria, água quente e esgoto do banheiro master",
+     "Detalhamento isométrico do banheiro master"
+    ]
+   ]
+  }
+ },
+ {
+  "slug": "projeto-estrutural",
+  "nome": "Projeto Estrutural",
+  "title": "Projeto Estrutural em Concreto Armado em BIM | A12 Engenharia",
+  "desc": "Projeto estrutural em concreto armado para edificações residenciais e comerciais, modelado em BIM e compatibilizado com as instalações. Documentação técnica completa e atendimento online.",
+  "h1": "Projeto estrutural em concreto armado em BIM",
+  "intro": "Elaboramos o projeto estrutural em concreto armado da sua edificação residencial ou comercial, modelado em BIM. Como as instalações são feitas pelo mesmo escritório, a estrutura já nasce compatibilizada com elétrica e hidráulica.",
+  "inclui": [
+   "Concepção e dimensionamento da estrutura em concreto armado",
+   "Edificações residenciais e comerciais",
+   "Modelo BIM compatibilizado com as instalações",
+   "Pranchas de formas e armações com documentação técnica completa",
+   "Entrega em PDF e IFC"
+  ],
+  "normas": "Projeto desenvolvido conforme a ABNT NBR 6118 (projeto de estruturas de concreto) e demais normas aplicáveis."
+ },
+ {
+  "slug": "projeto-de-gas",
+  "nome": "Projeto de Gás",
+  "title": "Projeto de Gás GLP e GN em BIM | A12 Engenharia",
+  "desc": "Projeto de instalações de gás GLP e GN com memorial de cálculo e especificação técnica de materiais, modelado em BIM. Atendimento online para todo o Brasil e proposta em 24h.",
+  "h1": "Projeto de instalações de gás GLP e GN",
+  "intro": "Desenvolvemos o projeto de gás da edificação, seja GLP ou gás natural, modelado em BIM e compatibilizado com as demais disciplinas.",
+  "inclui": [
+   "Instalações de GLP e GN",
+   "Memorial de cálculo",
+   "Especificação técnica completa de materiais",
+   "Projetos residenciais",
+   "Entrega em PDF e IFC"
+  ],
+  "normas": "Projeto desenvolvido conforme a ABNT NBR 15526 (redes de distribuição interna para gases combustíveis) e as exigências da concessionária local."
+ },
+ {
+  "slug": "projeto-ar-condicionado",
+  "nome": "Projeto HVAC",
+  "title": "Projeto de Ar-Condicionado (HVAC) Residencial em BIM | A12 Engenharia",
+  "desc": "Projeto de infraestrutura de ar-condicionado residencial em BIM: drenos, conduítes, fiação e tubulações entre condensadora e evaporadora, compatibilizado com a obra. Atendimento online.",
+  "h1": "Projeto de ar-condicionado (HVAC) residencial em BIM",
+  "intro": "Planejamos a infraestrutura de ar-condicionado ainda na fase de projeto, para que drenos, tubulações e fiação fiquem embutidos e compatibilizados com a estrutura e as demais instalações.",
+  "inclui": [
+   "Drenos",
+   "Conduítes e fiação",
+   "Tubulações de gás e líquido entre condensadora e evaporadora",
+   "Compatibilização com estrutura, elétrica e hidráulica",
+   "Entrega em PDF e IFC"
+  ],
+  "normas": ""
+ }
+]

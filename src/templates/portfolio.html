@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}
+{% block conteudo %}
+{{ m.cabeca([('Portfólio',None)], 'Projetos entregues', 'Residências de alto padrão, condomínios e projetos comerciais em vários estados do Brasil, todos desenvolvidos em BIM.', 'Portfólio') }}
+<section class="secao">
+  <div class="wrap">
+    <div class="filtros" role="group" aria-label="Filtrar projetos">
+      <button class="ativo" data-filtro="todos">Todos</button>
+      <button data-filtro="eletrico">Elétrico</button>
+      <button data-filtro="hidrossanitario">Hidrossanitário</button>
+      <button data-filtro="estrutural">Estrutural</button>
+      <button data-filtro="3d">Com modelo 3D</button>
+    </div>
+    <div class="grade g3">{% for p in projetos %}{{ m.cartao_projeto(p, nomes_disc) }}{% endfor %}</div>
+    <p style="margin-top:40px">Quer explorar os projetos em três dimensões? <a class="link-seta" href="/modelos-3d">Ver modelos 3D →</a></p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}
+{% block conteudo %}
+{{ m.cabeca([('Artigos',None)], 'Artigos', 'Conteúdo prático sobre projetos complementares, BIM e compatibilização para arquitetos, engenheiros e construtoras. Um artigo novo toda semana.', 'Blog da A12') }}
+<section class="secao">
+  <div class="wrap">
+    <div class="grade g3">{% for a in artigos %}{{ m.cartao_artigo(a) }}{% endfor %}</div>
+    {% if artigos|length < 3 %}<div class="vazio" style="margin-top:24px">Novos artigos toda semana. Volte em breve.</div>{% endif %}
+  </div>
+</section>
+{% endblock %}

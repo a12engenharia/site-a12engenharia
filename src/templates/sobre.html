@@ -1,0 +1,60 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}
+{% block conteudo %}
+{{ m.cabeca([('Sobre',None)], 'Engenharia com domínio técnico real', 'Somos um escritório especializado em projetos de instalações prediais e estruturas em concreto armado, desenvolvidos 100% em BIM, para clientes de todo o Brasil.', 'Sobre a A12') }}
+
+<section class="secao">
+  <div class="wrap duas-col" style="grid-template-columns:.8fr 1.2fr">
+    <div class="foto-sobre"><img src="/images/foto-guilherme.jpg" alt="Eng. Civil Guilherme Gouvêa, fundador da A12 Engenharia" loading="lazy"></div>
+    <div class="texto">
+      <span class="olho">Nossa história</span>
+      <h2 style="margin-top:0">Um escritório construído em torno do BIM</h2>
+      <p>A empresa nasceu em 2020, fundada pelo engenheiro civil Guilherme Gouvêa, e passou a se chamar A12 Engenharia em 2021. Em 2023 começaram os projetos em BIM, que hoje são o padrão de todas as entregas: estrutura e instalações modeladas juntas e compatibilizadas antes de chegar à obra.</p>
+      <p>Hoje a A12 opera de forma 100% remota, atendendo clientes em qualquer estado com o mesmo padrão técnico de um escritório local. Reuniões por videoconferência, entregas digitais e comunicação direta, sem custo de deslocamento.</p>
+      <p>Nosso trabalho é guiado por processos documentados, compatibilização real entre disciplinas e entregas que vão além do projeto: cada trabalho acompanha <strong>quantitativos, memoriais técnicos e especificações</strong> que eliminam dúvidas na obra.</p>
+      <div class="assinatura"><strong>Guilherme Gouvêa</strong><span>Engenheiro Civil · Fundador e responsável técnico · {{ empresa.crea_rt }}</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao cinza">
+  <div class="wrap">
+    <div class="cabeca-secao"><span class="olho">Trajetória</span><h2>Em números</h2></div>
+    <div class="linha-tempo">
+      <div><strong>2020</strong><span>Início da empresa</span></div>
+      <div><strong>2021</strong><span>Nasce a marca A12 Engenharia</span></div>
+      <div><strong>2023</strong><span>Início dos projetos em BIM</span></div>
+      <div><strong>19+</strong><span>Projetos BIM entregues em {{ estados|length }} estados</span></div>
+    </div>
+    <div class="extras" style="margin-top:36px"><span>Estados com projetos entregues:</span>{% for e in estados %}<span class="chip">{{ e }}</span>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="wrap">
+    <div class="cabeca-secao"><span class="olho">Para quem trabalhamos</span><h2>Quem atendemos</h2></div>
+    <div class="grade g3">{% for t,d,l in publicos %}<div class="cartao destaque"><h3 style="margin-top:0">{{ t }}</h3><p>{{ d }}</p><span class="olho" style="margin:18px 0 0;font-size:12px">{{ l }}</span></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="secao azul">
+  <div class="wrap">
+    <div class="cabeca-secao"><span class="olho">Como trabalhamos</span><h2>Do contato à entrega final</h2></div>
+    <div class="passos">{% for t,d in processo %}<div class="passo"><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="wrap">
+    <div class="cabeca-secao centro"><span class="olho">Confiança</span><h2>Quem já trabalha com a A12</h2></div>
+    <div class="logos">{% for src,alt in logos %}<div><img src="{{ src }}" alt="{{ alt }}" loading="lazy"></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="secao cinza">
+  <div class="wrap">
+    <div class="cabeca-secao centro"><span class="olho">Depoimentos</span><h2>O que dizem nossos clientes</h2></div>
+    <div class="grade g2">{% for d in depoimentos %}{{ m.depoimento(d) }}{% endfor %}</div>
+  </div>
+</section>
+<div style="height:96px"></div>
+{% endblock %}

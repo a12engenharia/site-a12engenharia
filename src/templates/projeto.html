@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}
+{% block conteudo %}
+{{ m.cabeca([('Portfólio','/portfolio'),(p.nome,None)], p.nome, None, p.local) }}
+<section class="secao">
+  <div class="wrap lateral">
+    <div>
+      {% if p.imgs %}
+      <div class="galeria">{% for i in p.imgs %}<a href="{{ i }}"><img src="{{ i }}" alt="{{ p.nome }}, imagem {{ loop.index }}" loading="{{ 'eager' if loop.first else 'lazy' }}"></a>{% endfor %}</div>
+      <p class="nota-3d">Clique nas imagens para ampliar.</p>
+      {% endif %}
+      {% if p.modelo %}
+      <div class="texto" style="max-width:none"><h2{% if not p.imgs %} style="margin-top:0"{% endif %}>Modelo 3D do projeto</h2><p>{{ p.modelo.texto }}</p></div>
+      {{ m.viewer(p.modelo, False) }}
+      <p class="nota-3d">Clique para carregar. Gire e aproxime com o mouse ou o dedo.</p>
+      {% endif %}
+      <div class="texto" style="max-width:none">
+        <h2>Sobre o projeto</h2>
+        <p>{{ p.texto }}</p>
+        <h2>Escopo entregue</h2>
+        <div class="extras" style="margin-top:0">{% for i in p.itens %}<span class="chip">{{ i }}</span>{% endfor %}</div>
+      </div>
+    </div>
+    <aside class="caixa">
+      <h3>Ficha do projeto</h3>
+      <dl>
+        <dt>Local</dt><dd>{{ p.local }}</dd>
+        <dt>Disciplinas</dt><dd>{% for d in p.disciplinas %}{{ nomes_disc[d] }}{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+        <dt>Metodologia</dt><dd>BIM, em Revit, com entrega em PDF e IFC</dd>
+      </dl>
+      <a class="btn btn-azul" href="/contato">Quero um projeto assim</a>
+    </aside>
+  </div>
+</section>
+<section class="secao cinza">
+  <div class="wrap">
+    <div class="linha-titulo"><div class="cabeca-secao"><span class="olho">Portfólio</span><h2>Outros projetos</h2></div><a class="link-seta" href="/portfolio">Ver todos →</a></div>
+    <div class="grade g3">{% for o in outros %}{{ m.cartao_projeto(o, nomes_disc) }}{% endfor %}</div>
+  </div>
+</section>
+<div style="height:96px"></div>
+{% endblock %}

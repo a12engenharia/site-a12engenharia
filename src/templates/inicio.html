@@ -1,0 +1,97 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}
+{% block conteudo %}
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="olho">Engenharia de projetos complementares</span>
+      <h1>Projetos elétrico, hidrossanitário e estrutural <em>em BIM</em></h1>
+      <p class="lead">Todas as disciplinas de instalações e estrutura em um único escritório, compatibilizadas no mesmo modelo. Menos retrabalho, menos interferência e mais clareza para quem executa a obra.</p>
+      <div class="acoes">
+        <a class="btn btn-azul" href="/contato">Solicitar orçamento</a>
+        <a class="btn btn-contorno" href="/portfolio">Ver projetos</a>
+      </div>
+      <div class="selos"><span>100% modelado em Revit</span><span>Entrega em PDF e IFC</span><span>Proposta em 24 horas</span></div>
+    </div>
+    <div class="hero-img"><img src="/images/hero.jpg" alt="Modelo BIM com estrutura e instalações compatibilizadas" width="1200" height="900"></div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(180deg,#fff 50%,var(--cinza) 50%);padding:0 0 0">
+  <div class="wrap">
+    <div class="numeros">{% for n,mais,l in numeros %}<div><strong>{{ n }}<small>{{ mais }}</small></strong><span>{{ l }}</span></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="secao cinza" style="padding-top:88px">
+  <div class="wrap">
+    <div class="linha-titulo">
+      <div class="cabeca-secao"><span class="olho">Serviços</span><h2>O que entregamos</h2><p>Projetos executivos completos, com documentação, quantitativos e memoriais para aprovação e execução.</p></div>
+      <a class="link-seta" href="/servicos">Todos os serviços →</a>
+    </div>
+    <div class="grade g3">
+      {% for s in servicos if s.principal %}
+      <a class="cartao destaque" href="/{{ s.slug }}" style="text-decoration:none">
+        {{ m.icone(s.icone) }}<h3>{{ s.nome }}</h3><p>{{ s.resumo }}</p><span class="link-seta">Saiba mais →</span>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="extras"><span>Também fazemos:</span>{% for s in servicos if not s.principal %}<a class="chip" href="/{{ s.slug }}">{{ s.nome }}</a>{% endfor %}<a class="chip" href="/servicos#bim">Modelagem e compatibilização BIM</a></div>
+  </div>
+</section>
+
+<section class="secao azul">
+  <div class="wrap duas-col">
+    <div>
+      <span class="olho">Projetos em 3D</span>
+      <h2>Veja o projeto antes de a obra começar</h2>
+      <p style="margin:18px 0 28px;font-size:18px">Todos os nossos projetos nascem num modelo 3D. Gire, aproxime e explore as instalações de um projeto real, direto no navegador.</p>
+      <a class="btn btn-dourado" href="/modelos-3d">Ver todos os modelos 3D</a>
+    </div>
+    <div>{{ m.viewer(modelo_destaque) }}<p class="nota-3d">Clique para carregar. Use o mouse ou o dedo para girar e aproximar.</p></div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="wrap">
+    <div class="linha-titulo">
+      <div class="cabeca-secao"><span class="olho">Portfólio</span><h2>Projetos entregues</h2><p>Residências, condomínios e projetos comerciais em vários estados, todos desenvolvidos em BIM.</p></div>
+      <a class="link-seta" href="/portfolio">Ver portfólio completo →</a>
+    </div>
+    <div class="grade g3">{% for p in projetos[:3] %}{{ m.cartao_projeto(p, nomes_disc) }}{% endfor %}</div>
+  </div>
+</section>
+
+<section class="secao cinza">
+  <div class="wrap">
+    <div class="cabeca-secao"><span class="olho">Como trabalhamos</span><h2>Do contato à entrega final</h2><p>Um processo simples e documentado. Você envia o projeto e nós cuidamos do resto.</p></div>
+    <div class="passos">{% for t,d in processo %}<div class="passo"><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="wrap">
+    <div class="cabeca-secao centro"><span class="olho">Depoimentos</span><h2>O que dizem nossos clientes</h2></div>
+    <div class="grade g3">{% for d in depoimentos[:3] %}{{ m.depoimento(d) }}{% endfor %}</div>
+  </div>
+</section>
+
+<section class="secao cinza">
+  <div class="wrap">
+    <div class="cabeca-secao centro"><span class="olho">Confiança</span><h2>Quem já trabalha com a A12</h2></div>
+    <div class="logos">{% for src,alt in logos %}<div><img src="{{ src }}" alt="{{ alt }}" loading="lazy"></div>{% endfor %}</div>
+  </div>
+</section>
+
+{% if artigos %}
+<section class="secao">
+  <div class="wrap">
+    <div class="linha-titulo">
+      <div class="cabeca-secao"><span class="olho">Artigos</span><h2>Conteúdo para quem projeta e constrói</h2></div>
+      <a class="link-seta" href="/artigos">Todos os artigos →</a>
+    </div>
+    <div class="grade g3">{% for a in artigos[:3] %}{{ m.cartao_artigo(a) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+<div style="height:96px"></div>
+{% endblock %}

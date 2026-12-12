@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}
+{% block conteudo %}
+<section class="secao">
+  <div class="wrap" style="max-width:760px;text-align:center">
+    <span class="olho">Erro 404</span>
+    <h1>Esta página não existe mais</h1>
+    <p style="margin:18px 0 32px;font-size:18px">O endereço pode ter mudado. Veja os nossos serviços ou volte para a página inicial.</p>
+    <div class="extras" style="justify-content:center;margin-bottom:32px">{% for s in servicos %}<a class="chip" href="/{{ s.slug }}">{{ s.nome }}</a>{% endfor %}<a class="chip" href="/portfolio">Portfólio</a></div>
+    <a class="btn btn-azul" href="/">Ir para a página inicial</a>
+  </div>
+</section>
+{% endblock %}

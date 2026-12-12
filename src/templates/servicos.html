@@ -1,0 +1,53 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}
+{% block conteudo %}
+{{ m.cabeca([('Serviços',None)], 'Projetos complementares em BIM', 'Elétrico, hidrossanitário e estrutural como especialidade, com gás, climatização e modelagem BIM para completar o escopo da sua obra. Tudo no mesmo modelo, compatibilizado e entregue em PDF e IFC.', 'Serviços') }}
+
+<section class="secao">
+  <div class="wrap">
+    <div class="cabeca-secao"><span class="olho">Especialidades</span><h2>Nossas três disciplinas principais</h2></div>
+    <div class="grade g3">
+      {% for s in servicos if s.principal %}
+      <a class="cartao destaque" href="/{{ s.slug }}" style="text-decoration:none">{{ m.icone(s.icone) }}<h3>{{ s.nome }}</h3><p>{{ s.resumo }}</p><span class="link-seta">Ver detalhes →</span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="secao cinza">
+  <div class="wrap">
+    <div class="cabeca-secao"><span class="olho">Complementares</span><h2>Para completar o escopo</h2></div>
+    <div class="grade g3">
+      {% for s in servicos if not s.principal %}
+      <a class="cartao" href="/{{ s.slug }}" style="text-decoration:none">{{ m.icone(s.icone) }}<h3>{{ s.nome }}</h3><p>{{ s.resumo }}</p><span class="link-seta">Ver detalhes →</span></a>
+      {% endfor %}
+      <div class="cartao" id="bim">{{ m.icone('bim') }}<h3>Modelagem e compatibilização BIM</h3><p>Modelagem de arquitetura ou estrutura em Revit para compatibilização, atualização de projetos ou entrega de modelos IFC para coordenação.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="wrap duas-col">
+    <div>
+      <span class="olho">Por que um só escritório</span>
+      <h2>Todas as disciplinas no mesmo modelo</h2>
+      <p style="margin-top:18px;font-size:18px">Quando estrutura, elétrica, hidráulica, gás e climatização são projetadas pela mesma equipe, as interferências são resolvidas no projeto, e não no canteiro de obras.</p>
+    </div>
+    <ul class="lista-check">
+      <li>Um único ponto de contato técnico para todas as disciplinas</li>
+      <li>Compatibilização feita no modelo 3D, antes da obra</li>
+      <li>Quantitativos de materiais e memoriais em todas as entregas</li>
+      <li>Pranchas em PDF e modelo em IFC, formato aberto</li>
+      <li>Projetos conforme as normas ABNT de cada disciplina</li>
+      <li>Atendimento 100% online para todo o Brasil</li>
+    </ul>
+  </div>
+</section>
+
+<section class="secao azul">
+  <div class="wrap">
+    <div class="cabeca-secao"><span class="olho">Como trabalhamos</span><h2>Do contato à entrega final</h2></div>
+    <div class="passos">{% for t,d in processo %}<div class="passo"><h3>{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+<div style="height:96px"></div>
+{% endblock %}

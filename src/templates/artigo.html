@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}
+{% block conteudo %}
+<section class="cabeca-pagina">
+  <div class="wrap" style="max-width:860px">
+    <nav class="trilha" aria-label="Você está em"><a href="/">Início</a> › <a href="/artigos">Artigos</a> › {{ a.titulo }}</nav>
+    <span class="olho">{{ a.categoria }}</span>
+    <h1 style="font-size:clamp(30px,3.6vw,44px)">{{ a.titulo }}</h1>
+    <p class="lead">{{ a.resumo }}</p>
+    <div class="artigo-meta"><span>Por {{ a.autor }}</span><span>{{ a.data_br }}</span><span>{{ a.leitura }} min de leitura</span></div>
+  </div>
+</section>
+<section class="secao" style="padding-top:64px">
+  <div class="wrap" style="max-width:860px">
+    <article class="texto" style="max-width:none">{{ a.html|safe }}</article>
+    <div class="caixa" style="position:static;margin-top:48px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+      <div><h3>Precisa de projetos compatibilizados em BIM?</h3><p style="margin:0">Elétrico, hidrossanitário e estrutural no mesmo modelo, com proposta em 24 horas.</p></div>
+      <a class="btn btn-azul" href="/contato" style="width:auto">Solicitar orçamento</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

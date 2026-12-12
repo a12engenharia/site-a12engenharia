@@ -1,0 +1,57 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}
+{% block conteudo %}
+{{ m.cabeca([('Serviços','/servicos'),(s.nome,None)], s.h1, s.intro, 'A12 Engenharia · 100% em BIM') }}
+
+<section class="secao">
+  <div class="wrap lateral">
+    <div class="texto">
+      <h2 style="margin-top:0">O que está incluso</h2>
+      <ul class="lista-check">{% for i in s.inclui %}<li>{{ i }}</li>{% endfor %}</ul>
+      {% if s.normas %}<h2>Normas técnicas</h2><p>{{ s.normas }}</p>{% endif %}
+
+      {% if s.destaque %}
+      <h2>{{ s.destaque.titulo }}</h2>
+      <p>{{ s.destaque.texto }}</p>
+      <div class="galeria" style="margin-bottom:12px">{% for f,alt,cap in s.destaque.imgs %}<a href="/images/{{ f }}"><img src="/images/{{ f }}" alt="{{ alt }}" loading="lazy"></a>{% endfor %}</div>
+      <p><a class="link-seta" href="/portfolio/projeto-farol-itatiba-sp">Ver o projeto completo →</a></p>
+      {% endif %}
+
+      {% if s.modelo %}
+      <h2>Explore um projeto em 3D</h2>
+      <p>{{ s.modelo.texto }}</p>
+      {{ m.viewer(s.modelo) }}
+      <p class="nota-3d">Clique para carregar o modelo. Gire e aproxime com o mouse ou o dedo.</p>
+      {% endif %}
+
+      <h2>Prazo de entrega</h2>
+      <p>Projetos residenciais simples ficam prontos, em média, entre 10 e 20 dias úteis. Projetos multifamiliares e comerciais levam entre 20 e 40 dias úteis, conforme a complexidade e as disciplinas contratadas.</p>
+
+      <h2>Por que contratar todas as disciplinas em um só escritório</h2>
+      <p>Quando estrutura, elétrica, hidráulica, gás e climatização são projetadas pela mesma equipe e no mesmo modelo BIM, as interferências são resolvidas no projeto, e não no canteiro. Isso significa menos retrabalho, menos desperdício e mais clareza para quem executa.</p>
+    </div>
+    <aside class="caixa">
+      <h3>Solicite uma proposta</h3>
+      <p>Envie o projeto arquitetônico e receba uma proposta detalhada em até 24 horas, sem compromisso.</p>
+      <dl><dt>Entrega</dt><dd>PDF, IFC, quantitativos e memorial</dd><dt>Prazo médio</dt><dd>10 a 40 dias úteis</dd><dt>Atendimento</dt><dd>Online, para todo o Brasil</dd></dl>
+      <a class="btn btn-azul" href="/contato">Solicitar orçamento</a>
+      <a class="btn btn-contorno" style="margin-top:10px" href="{{ wpp }}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </aside>
+  </div>
+</section>
+
+{% if relacionados %}
+<section class="secao cinza">
+  <div class="wrap">
+    <div class="linha-titulo"><div class="cabeca-secao"><span class="olho">Portfólio</span><h2>Projetos com {{ s.nome|lower|replace('projeto de ','')|replace('projeto ','') }}</h2></div><a class="link-seta" href="/portfolio">Ver portfólio →</a></div>
+    <div class="grade g3">{% for p in relacionados[:3] %}{{ m.cartao_projeto(p, nomes_disc) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="secao">
+  <div class="wrap">
+    <div class="cabeca-secao"><span class="olho">Outros serviços</span><h2>Complete o seu projeto</h2></div>
+    <div class="extras" style="margin-top:0">{% for o in servicos if o.slug != s.slug %}<a class="chip" href="/{{ o.slug }}">{{ o.nome }}</a>{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}
