@@ -123,5 +123,12 @@ document.querySelectorAll('.filtros button').forEach(function(b){
 </script>
 
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+(function(){var f=document.querySelector('.mapa');if(!f)return;var dica=f.querySelector('.cid-dica'),at=null;
+function mostra(g){var r=g.querySelector('.ponto').getBoundingClientRect(),b=f.getBoundingClientRect();dica.textContent=g.dataset.nome;dica.style.left=(r.left+r.width/2-b.left)+'px';dica.style.top=(r.top-b.top)+'px';dica.hidden=false;if(at)at.classList.remove('on');at=g;g.classList.add('on')}
+function esconde(){dica.hidden=true;if(at){at.classList.remove('on');at=null}}
+f.querySelectorAll('.cid').forEach(function(g){g.addEventListener('mouseenter',function(){mostra(g)});g.addEventListener('mouseleave',esconde);g.addEventListener('focus',function(){mostra(g)});g.addEventListener('blur',esconde);g.addEventListener('click',function(e){e.stopPropagation();at===g?esconde():mostra(g)})});
+document.addEventListener('click',esconde);})();
+</script>
 </body>
 </html>

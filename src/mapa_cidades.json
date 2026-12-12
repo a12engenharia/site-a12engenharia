@@ -1,0 +1,104 @@
+[
+{
+"nome": "São José dos Campos",
+"uf": "sp",
+"x": 439.2,
+"y": 451.9
+},
+{
+"nome": "Jacareí",
+"uf": "sp",
+"x": 437.8,
+"y": 453.9
+},
+{
+"nome": "Caçapava",
+"uf": "sp",
+"x": 441.8,
+"y": 450.5
+},
+{
+"nome": "Monteiro Lobato",
+"uf": "sp",
+"x": 439.8,
+"y": 448.0
+},
+{
+"nome": "Paraibuna",
+"uf": "sp",
+"x": 442.6,
+"y": 455.4
+},
+{
+"nome": "Caraguatatuba",
+"uf": "sp",
+"x": 446.5,
+"y": 459.3
+},
+{
+"nome": "Ubatuba",
+"uf": "sp",
+"x": 451.8,
+"y": 456.1
+},
+{
+"nome": "Guarulhos",
+"uf": "sp",
+"x": 429.0,
+"y": 456.6
+},
+{
+"nome": "Campinas",
+"uf": "sp",
+"x": 420.7,
+"y": 447.3
+},
+{
+"nome": "Itatiba",
+"uf": "sp",
+"x": 424.2,
+"y": 449.0
+},
+{
+"nome": "Paraty",
+"uf": "rj",
+"x": 457.4,
+"y": 452.6
+},
+{
+"nome": "Lagoa Santa",
+"uf": "mg",
+"x": 470.2,
+"y": 392.7
+},
+{
+"nome": "Manhuaçu",
+"uf": "mg",
+"x": 499.3,
+"y": 403.1
+},
+{
+"nome": "Faxinal dos Guedes",
+"uf": "sc",
+"x": 339.6,
+"y": 514.7
+},
+{
+"nome": "Veranópolis",
+"uf": "rs",
+"x": 350.6,
+"y": 551.4
+},
+{
+"nome": "Recife",
+"uf": "pe",
+"x": 610.9,
+"y": 207.4
+},
+{
+"nome": "Ipirá",
+"uf": "ba",
+"x": 535.0,
+"y": 272.2
+}
+]

@@ -22,6 +22,15 @@ NOMES_DISC = {"eletrico": "Elétrico", "hidrossanitario": "Hidrossanitário", "e
 
 servicos = C.carregar_servicos()
 MAPA = json.load(open(os.path.join(RAIZ, "src", "mapa_brasil.json"), encoding="utf-8"))
+_cid = json.load(open(os.path.join(RAIZ, "src", "mapa_cidades.json"), encoding="utf-8"))
+# quadro de detalhe: região SP/RJ, ampliada no oceano
+DET = {"x": 413, "y": 439, "w": 50, "h": 26, "k": 3.8, "ix": 418, "iy": 515}
+for c in _cid:
+    c["det"] = DET["x"] <= c["x"] <= DET["x"] + DET["w"] and DET["y"] <= c["y"] <= DET["y"] + DET["h"]
+    c["dx"] = round(DET["ix"] + (c["x"] - DET["x"]) * DET["k"], 1)
+    c["dy"] = round(DET["iy"] + (c["y"] - DET["y"]) * DET["k"], 1)
+MAPA["cidades"] = _cid
+MAPA["det"] = DET
 projetos = C.carregar_projetos()
 modelos = list(C.MODELOS.values())
 hoje = datetime.date.today()
