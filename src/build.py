@@ -97,7 +97,7 @@ def gerar(tpl, arquivo, url, titulo, descricao, sitemap=True, **extra):
 gerar("inicio.html", "index.html", "/", "A12 Engenharia | Projetos Elétrico, Hidrossanitário e Estrutural em BIM",
       "Projetos elétrico, hidrossanitário e estrutural em BIM, compatibilizados no mesmo modelo. Entrega em PDF e IFC, proposta em até 1 dia útil e atendimento online para todo o Brasil.",
       menu="inicio", processo=C.PROCESSO, depoimentos=C.DEPOIMENTOS, estados=C.ESTADOS, cidades=C.CIDADES,
-      ufs=C.UFS, mapa=MAPA, total_projetos=19, jsonld=[ld(ORG)])
+      ufs=C.UFS, cidades_total=C.CIDADES_TOTAL, mapa=MAPA, total_projetos=19, jsonld=[ld(ORG)])
 
 gerar("servicos.html", "servicos.html", "/servicos", "Serviços | Projetos Complementares em BIM | A12 Engenharia",
       "Projetos elétrico, hidrossanitário e estrutural em BIM, além de gás, climatização e modelagem BIM. Tudo compatibilizado e entregue em PDF e IFC.",

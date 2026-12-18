@@ -37,7 +37,7 @@
       <p class="sub">Atendimento remoto, com o mesmo rigor técnico em cada projeto, onde quer que ele esteja.</p>
       <div class="nums">
         <div><strong>{{ total_projetos }}<small>+</small></strong><span>projetos entregues</span></div>
-        <div><strong>{{ cidades|length }}</strong><span>cidades atendidas</span></div>
+        <div><strong>{{ cidades_total }}</strong><span>cidades atendidas</span></div>
         <div><strong>{{ estados|length }}</strong><span>estados</span></div>
         <div><strong>2020</strong><span>início da empresa</span></div>
       </div>
@@ -47,7 +47,7 @@
       <svg viewBox="-12 -12 637 663" role="img" aria-label="Mapa do Brasil com as cidades onde a A12 Engenharia já entregou projetos">
         <defs><clipPath id="clip-det"><rect x="{{ d.x }}" y="{{ d.y }}" width="{{ d.w }}" height="{{ d.h }}"/></clipPath></defs>
         <g class="estados">{% for e in mapa.estados %}<path d="{{ e.d }}" class="uf{% if e.id in ufs %} ativo{% endif %}"><title>{{ e.nome }}</title></path>{% endfor %}</g>
-        {% for c in mapa.cidades if not c.det %}<g class="cid" tabindex="0" data-nome="{{ c.nome }}/{{ c.uf|upper }}" transform="translate({{ c.x }} {{ c.y }})"><circle r="8" class="halo"/><circle r="4.2" class="ponto"/></g>{% endfor %}
+        {% for c in mapa.cidades if not c.det %}<g class="cid" tabindex="0" data-nome="{{ c.rotulo or (c.nome ~ '/' ~ c.uf|upper) }}" transform="translate({{ c.x }} {{ c.y }})"><circle r="8" class="halo"/><circle r="4.2" class="ponto"/></g>{% endfor %}
         <rect class="det-marca" x="{{ d.x }}" y="{{ d.y }}" width="{{ d.w }}" height="{{ d.h }}"/>
         <line class="det-linha" x1="{{ d.x + d.w/2 }}" y1="{{ d.y + d.h }}" x2="{{ d.ix + d.w*d.k/2 }}" y2="{{ d.iy }}"/>
         <g class="det">
@@ -55,7 +55,7 @@
           <g transform="translate({{ d.ix }} {{ d.iy }}) scale({{ d.k }}) translate({{ -d.x }} {{ -d.y }})" clip-path="url(#clip-det)">
             {% for e in mapa.estados if e.id in ['sp','rj','mg','pr'] %}<path d="{{ e.d }}" class="uf-det{% if e.id in ufs %} ativo{% endif %}"/>{% endfor %}
           </g>
-          {% for c in mapa.cidades if c.det %}<g class="cid" tabindex="0" data-nome="{{ c.nome }}/{{ c.uf|upper }}" transform="translate({{ c.dx }} {{ c.dy }})"><circle r="8" class="halo"/><circle r="4.2" class="ponto"/></g>{% endfor %}
+          {% for c in mapa.cidades if c.det %}<g class="cid" tabindex="0" data-nome="{{ c.rotulo or (c.nome ~ '/' ~ c.uf|upper) }}" transform="translate({{ c.dx }} {{ c.dy }})"><circle r="8" class="halo"/><circle r="4.2" class="ponto"/></g>{% endfor %}
           <text class="det-rotulo" x="{{ d.ix + 6 }}" y="{{ d.iy + 12 }}">Vale do Paraíba e litoral · SP/RJ</text>
         </g>
       </svg>
