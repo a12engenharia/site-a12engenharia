@@ -2,18 +2,17 @@
  {
   "nome": "Projeto Farol",
   "loc": "Itatiba, SP",
-  "desc": "Residência com projeto hidrossanitário completo em BIM — água fria e quente com aquecimento solar, boiler e anel de recirculação, esgoto e ventilação, drenagem pluvial com cisterna enterrada e reúso de água da chuva para irrigação. Todos os banheiros detalhados em vistas isométricas.",
+  "desc": "Residência com projetos hidrossanitário, elétrico e de VDI em BIM: água fria e quente com aquecimento solar e apoio elétrico, recirculação de água quente, esgoto, drenagem pluvial e irrigação automatizada. Todos os banheiros detalhados em vistas isométricas.",
   "discs": [
    "Água fria",
-   "Água quente solar",
-   "Boiler",
-   "Recirculação",
+   "Água quente",
    "Esgoto",
-   "Ventilação",
    "Pluvial",
-   "Cisterna",
-   "Reúso de água",
-   "Irrigação"
+   "Recirculação de água quente",
+   "Aquecimento solar com apoio elétrico",
+   "Irrigação automatizada",
+   "Elétrico",
+   "VDI"
   ],
   "imgs": [
    "images/farol-itatiba-modelo-bim-edificacao.jpg",
