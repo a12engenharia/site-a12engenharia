@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="/assets/site.css?v={{ versao }}">
 {% for ld in jsonld %}<script type="application/ld+json">{{ ld }}</script>
 {% endfor %}
+{% block cabeca_extra %}{% endblock %}
 </head>
 <body>
 <header class="topo">
@@ -52,7 +53,7 @@
     <div class="chamada">
       <div>
         <h2>Vamos tirar seu projeto do papel?</h2>
-        <p>Envie o projeto arquitetônico e receba uma proposta detalhada em até 24 horas.</p>
+        <p>Envie o projeto arquitetônico e receba uma proposta detalhada em até 1 dia útil.</p>
       </div>
       <div class="acoes">
         <a class="btn btn-dourado" href="/contato">Solicitar orçamento</a>

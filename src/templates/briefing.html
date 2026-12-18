@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% import "_m.html" as m with context %}
+{% block cabeca_extra %}<link rel="stylesheet" href="/assets/briefing.css?v={{ versao }}"><style>:root{--zap:none}</style>{% endblock %}
+{% block conteudo %}
+{{ m.cabeca([('Contato','/contato'),(b.nome,None)], b.nome, b.lead) }}
+<section class="secao" id="briefing" style="padding:56px 0 96px">
+  <div class="wrap">
+    <div class="bgrade">
+      <nav class="btrilho" id="b-lado" aria-label="Etapas do briefing"><ol id="b-trilho"></ol></nav>
+      <div id="b-area">
+        <div class="btopo" id="b-topo"></div>
+        <div class="form-caixa"><div id="b-corpo"></div>
+          <input type="text" id="b-site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <div class="bnav" id="b-nav"></div><p class="baviso" id="b-aviso" role="alert"></p></div>
+        <noscript>Para preencher o briefing, ative o JavaScript do navegador ou <a href="{{ wpp }}">fale com a gente pelo WhatsApp</a>.</noscript>
+      </div>
+    </div>
+    <div class="bfim" id="b-fim" hidden>
+      {{ m.icone('check') }}
+      <h2 tabindex="-1">Briefing recebido</h2>
+      <p>Protocolo <strong id="b-prot"></strong>. Vamos analisar as respostas e os arquivos e falar com você em até 1 dia útil, pelo e-mail <strong id="b-mail"></strong> ou pelo WhatsApp.</p>
+      <a class="btn btn-azul" id="b-zap" href="{{ wpp }}" target="_blank" rel="noopener">Avisar a equipe no WhatsApp</a>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="briefing-dados">{{ dados|safe }}</script>
+{% endblock %}
+{% block scripts %}<script>window.A12_ENVIO={{ envio|tojson }}</script><script src="/assets/envio.js?v={{ versao }}"></script><script src="/assets/briefing.js?v={{ versao }}"></script>{% endblock %}

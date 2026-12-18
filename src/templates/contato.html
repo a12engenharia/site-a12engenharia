@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% import "_m.html" as m with context %}
+{% block cabeca_extra %}<link rel="stylesheet" href="/assets/briefing.css?v={{ versao }}">{% endblock %}
 {% block conteudo %}
-{{ m.cabeca([('Contato',None)], 'Solicite seu orçamento', 'Escolha como prefere: preencha o briefing online e receba a proposta em até 24 horas úteis, ou fale direto com um engenheiro pelo WhatsApp.', 'Orçamento') }}
+{{ m.cabeca([('Contato',None)], 'Solicite seu orçamento', 'Escolha como prefere: preencha o briefing online e receba a proposta em até 1 dia útil, ou fale direto com um engenheiro pelo WhatsApp.', 'Orçamento') }}
 
 <section class="secao" style="padding-bottom:48px">
   <div class="wrap">
@@ -10,7 +11,7 @@
         {{ m.icone('pdf') }}
         <h3>Briefing online</h3>
         <p>Responda algumas perguntas sobre a obra, anexe o projeto arquitetônico e envie. Leva cerca de 3 minutos.</p>
-        <ul class="lista-mini"><li>Proposta detalhada em até 24 horas úteis</li><li>Envio do projeto direto pelo site</li><li>Sem compromisso</li></ul>
+        <ul class="lista-mini"><li>Proposta detalhada em até 1 dia útil</li><li>Envio do projeto direto pelo site</li><li>Sem compromisso</li></ul>
         <span class="btn btn-azul">Preencher o briefing</span>
       </a>
       <a class="cartao caminho" href="{{ wpp }}" target="_blank" rel="noopener">
@@ -61,8 +62,8 @@
           <legend>Projeto arquitetônico</legend>
           <div class="form">
             <div class="cheio">
-              <label for="arquivos">Anexe os arquivos (PDF, DWG, DXF, RVT, IFC, imagens ou ZIP)</label>
-              <label class="soltar" for="arquivos"><input id="arquivos" name="arquivos" type="file" multiple accept=".pdf,.dwg,.dxf,.rvt,.ifc,.jpg,.jpeg,.png,.zip"><strong>Clique para escolher</strong> ou arraste os arquivos aqui<small>Até 4 MB no total</small></label>
+              <label for="arquivos">Anexe os arquivos (PDF, DWG, DXF, RVT, IFC, SKP, imagens ou ZIP)</label>
+              <label class="soltar" for="arquivos"><input id="arquivos" name="arquivos" type="file" multiple accept=".pdf,.dwg,.dxf,.rvt,.ifc,.skp,.jpg,.jpeg,.png,.zip,.rar,.7z,.doc,.docx,.xls,.xlsx"><strong>Clique para escolher</strong> ou arraste os arquivos aqui<small>Até 50 MB por arquivo</small></label>
               <ul id="lista-arquivos" class="lista-arquivos"></ul>
             </div>
             <div class="cheio"><label for="link">Arquivos grandes? Cole um link (Google Drive, WeTransfer, Dropbox)</label><input id="link" name="link" type="url" placeholder="https://"></div>
@@ -81,13 +82,13 @@
       <div id="sucesso" class="sucesso" hidden>
         {{ m.icone('check') }}
         <h3>Pedido recebido!</h3>
-        <p>Obrigado. Vamos analisar o seu projeto e enviar a proposta em até 24 horas úteis, no e-mail e no WhatsApp informados.</p>
+        <p>Obrigado. Vamos analisar o seu projeto e enviar a proposta em até 1 dia útil, no e-mail e no WhatsApp informados.</p>
         <a class="btn btn-contorno" href="{{ wpp }}" target="_blank" rel="noopener">Falar no WhatsApp agora</a>
       </div>
     </div>
     <aside class="caixa">
       <h3>Como funciona depois do envio</h3>
-      <ol class="mini-passos"><li>Recebemos o seu briefing e os arquivos.</li><li>Analisamos o projeto e as disciplinas pedidas.</li><li>Você recebe a proposta detalhada em até 24 horas úteis.</li></ol>
+      <ol class="mini-passos"><li>Recebemos o seu briefing e os arquivos.</li><li>Analisamos o projeto e as disciplinas pedidas.</li><li>Você recebe a proposta detalhada em até 1 dia útil.</li></ol>
       <ul class="contato-info">
         <li><small>WhatsApp</small><a href="{{ wpp }}" target="_blank" rel="noopener">{{ empresa.telefone }}</a></li>
         <li><small>E-mail</small><a href="mailto:{{ empresa.email }}">{{ empresa.email }}</a></li>
@@ -96,28 +97,40 @@
     </aside>
   </div>
 </section>
+
+<section class="secao">
+  <div class="wrap">
+    <div class="cabeca-secao"><h2>Briefings técnicos</h2><p>Já contratou o projeto ou quer adiantar os detalhes? Responda o briefing da disciplina, com imagens de cada opção.</p></div>
+    <div class="grade g2">
+      <a class="cbrief" href="/briefing-hidrossanitario"><img src="/images/briefing/projeto-ht-8.jpg" alt="" loading="lazy"><div><h3>Hidrossanitário</h3><p>Água fria e quente, esgoto, água da chuva e piscina.</p><span class="link-seta">Preencher o briefing →</span></div></a>
+      <a class="cbrief" href="/briefing-eletrico"><img src="/images/briefing/projeto-cc-10.jpg" alt="" loading="lazy"><div><h3>Elétrico</h3><p>Entrada de energia, tomadas, iluminação, fotovoltaico e automação.</p><span class="link-seta">Preencher o briefing →</span></div></a>
+    </div>
+  </div>
+</section>
 {% endblock %}
 {% block scripts %}
+<script>window.A12_ENVIO={{ envio|tojson }}</script><script src="/assets/envio.js?v={{ versao }}"></script>
 <script>
 (function(){
   var f=document.getElementById('form-orcamento'),etapas=[].slice.call(f.querySelectorAll('.etapa')),barra=[].slice.call(document.querySelectorAll('.etapas-barra span'));
   var atual=0,erro=document.getElementById('erro'),bV=document.getElementById('voltar'),bA=document.getElementById('avancar'),bE=document.getElementById('enviar');
-  var inp=document.getElementById('arquivos'),lista=document.getElementById('lista-arquivos'),LIM=4*1024*1024;
+  var inp=document.getElementById('arquivos'),lista=document.getElementById('lista-arquivos');
   function mostra(i){atual=i;etapas.forEach(function(e,k){e.classList.toggle('ativa',k===i)});barra.forEach(function(b,k){b.classList.toggle('ativa',k<=i)});
     bV.hidden=i===0;bA.hidden=i===etapas.length-1;bE.hidden=i!==etapas.length-1;erro.textContent='';
     document.getElementById('briefing').scrollIntoView({behavior:'smooth'});}
   function valida(i){var ok=true;etapas[i].querySelectorAll('[required]').forEach(function(c){if(!c.checkValidity()){ok=false;c.classList.add('invalido')}else c.classList.remove('invalido')});
     if(!ok){erro.textContent='Preencha os campos obrigatórios (*) para continuar.';return false}
     if(i===1&&!f.querySelector('input[name=disciplinas]:checked')){erro.textContent='Escolha pelo menos uma disciplina.';return false}
-    if(i===2){var t=0;for(var k=0;k<inp.files.length;k++)t+=inp.files[k].size;if(t>LIM){erro.textContent='Os arquivos passam de 4 MB. Envie os maiores por link (Google Drive, WeTransfer).';return false}}
+    if(i===2){for(var k=0;k<inp.files.length;k++){var x=A12Envio.valida(inp.files[k]);if(x){erro.textContent=x;return false}}if(inp.files.length>A12Envio.MAX_ARQ){erro.textContent='Limite de '+A12Envio.MAX_ARQ+' arquivos. Junte em um ZIP.';return false}}
     return true}
   bA.onclick=function(){if(valida(atual))mostra(atual+1)};bV.onclick=function(){mostra(atual-1)};
-  inp.onchange=function(){lista.innerHTML='';var t=0;for(var k=0;k<inp.files.length;k++){var a=inp.files[k];t+=a.size;var li=document.createElement('li');li.textContent=a.name+' · '+(a.size/1048576).toFixed(1)+' MB';lista.appendChild(li)}
-    if(t>LIM){var li=document.createElement('li');li.className='alerta';li.textContent='Total acima de 4 MB: use o campo de link para os arquivos grandes.';lista.appendChild(li)}};
+  inp.onchange=function(){lista.innerHTML='';for(var k=0;k<inp.files.length;k++){var a=inp.files[k],x=A12Envio.valida(a),li=document.createElement('li');li.textContent=x||a.name+' · '+(a.size/1048576).toFixed(1).replace('.',',')+' MB';if(x)li.className='alerta';lista.appendChild(li)}};
   f.onsubmit=function(e){e.preventDefault();if(!valida(2))return;
     bE.disabled=true;bE.textContent='Enviando...';
-    fetch('/api/orcamento',{method:'POST',body:new FormData(f)}).then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(d){
-      if(d.ok){f.hidden=true;document.querySelector('.etapas-barra').hidden=true;document.getElementById('sucesso').hidden=false;document.getElementById('briefing').scrollIntoView({behavior:'smooth'});}
+    var rot=[['Contato','Empresa','empresa'],['Contato','Perfil','perfil'],['A obra','Cidade','cidade'],['A obra','Tipo de obra','tipo'],['A obra','Área (m²)','area'],['A obra','Pavimentos','pavimentos'],['A obra','Disciplinas','disciplinas'],['A obra','Etapa da arquitetura','etapa'],['A obra','Prazo desejado','prazo'],['Arquivos e observações','Link dos arquivos','link'],['Arquivos e observações','Observações','mensagem']],fd=new FormData(f);
+    var rs=rot.map(function(r){return{etapa:r[0],pergunta:r[1],resposta:fd.getAll(r[2]).join(', ')}}).filter(function(r){return r.resposta.trim()}),aq=[].map.call(inp.files,function(a){return{categoria:'Projeto',file:a}});
+    A12Envio.enviar({tipo:'orcamento',titulo:'Pedido de orçamento',contato:{nome:fd.get('nome'),email:fd.get('email'),telefone:fd.get('telefone'),local:fd.get('cidade')},respostas:rs,arquivos:aq,site:fd.get('site')},function(p){if(aq.length)bE.textContent='Enviando arquivos… '+Math.round(p*100)+'%'}).then(function(d){
+      if(d.protocolo){f.hidden=true;document.querySelector('.etapas-barra').hidden=true;document.getElementById('sucesso').hidden=false;document.getElementById('briefing').scrollIntoView({behavior:'smooth'});}
       else throw 0;
     }).catch(function(){bE.disabled=false;bE.textContent='Enviar pedido de orçamento';
       erro.innerHTML='Não conseguimos enviar agora. Tente de novo ou <a href="{{ wpp }}" target="_blank" rel="noopener">fale com a gente pelo WhatsApp</a>.';});

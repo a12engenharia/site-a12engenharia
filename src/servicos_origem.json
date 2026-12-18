@@ -3,7 +3,7 @@
   "slug": "projeto-eletrico",
   "nome": "Projeto Elétrico",
   "title": "Projeto Elétrico Residencial e Comercial em BIM | A12 Engenharia",
-  "desc": "Projeto elétrico de baixa tensão residencial e comercial em BIM (Revit), conforme NBR 5410, com quantitativos e memorial técnico. Atendimento online para todo o Brasil e proposta em 24h.",
+  "desc": "Projeto elétrico de baixa tensão residencial e comercial em BIM (Revit), conforme NBR 5410, com quantitativos e memorial técnico. Atendimento online para todo o Brasil e proposta em até 1 dia útil.",
   "h1": "Projeto elétrico residencial e comercial em BIM",
   "intro": "Desenvolvemos o projeto elétrico de baixa tensão da sua obra totalmente modelado em BIM, compatibilizado com a arquitetura, a estrutura e as demais instalações. Você recebe pranchas prontas para aprovação e execução, além do modelo IFC para coordenação.",
   "inclui": [
@@ -75,7 +75,7 @@
   "slug": "projeto-de-gas",
   "nome": "Projeto de Gás",
   "title": "Projeto de Gás GLP e GN em BIM | A12 Engenharia",
-  "desc": "Projeto de instalações de gás GLP e GN com memorial de cálculo e especificação técnica de materiais, modelado em BIM. Atendimento online para todo o Brasil e proposta em 24h.",
+  "desc": "Projeto de instalações de gás GLP e GN com memorial de cálculo e especificação técnica de materiais, modelado em BIM. Atendimento online para todo o Brasil e proposta em até 1 dia útil.",
   "h1": "Projeto de instalações de gás GLP e GN",
   "intro": "Desenvolvemos o projeto de gás da edificação, seja GLP ou gás natural, modelado em BIM e compatibilizado com as demais disciplinas.",
   "inclui": [

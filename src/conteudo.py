@@ -29,6 +29,10 @@ WPP = "https://api.whatsapp.com/send/?phone=5512974022062&text=" + \
       "Ol%C3%A1%2C+vim+pelo+site+da+A12+Engenharia+e+gostaria+de+solicitar+um+or%C3%A7amento."
 
 
+# Função do Supabase (A12 Hub) que recebe briefings, orçamentos e arquivos
+ENVIO = "https://rybziuunmcxvlmxqalgr.supabase.co/functions/v1/briefing"
+
+
 def slugify(t):
     t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
     t = re.sub(r"[^a-zA-Z0-9]+", "-", t).strip("-").lower()
@@ -186,7 +190,7 @@ GOOGLE = {
 
 PROCESSO = [
     ("Briefing", "Você envia o projeto arquitetônico e as informações da obra pelo site, WhatsApp ou e-mail."),
-    ("Proposta em 24h", "Analisamos e enviamos uma proposta detalhada por disciplina, com prazo e valor definidos desde o início."),
+    ("Proposta em 1 dia útil", "Analisamos e enviamos uma proposta detalhada por disciplina, com prazo e valor definidos desde o início."),
     ("Aprovação e contrato", "Com a proposta aprovada, formalizamos o contrato e combinamos o cronograma de entregas."),
     ("Desenvolvimento em BIM", "Modelamos a estrutura primeiro e, sobre ela, as instalações, tudo em Revit e no mesmo modelo."),
     ("Revisões e compatibilização", "Você acompanha e aprova em etapas. As interferências são resolvidas no modelo, antes da obra."),
@@ -233,7 +237,7 @@ LOGOS = [("/images/logo-henrique-teixeira.jpg", "Teixeira"), ("/images/logo-isab
 
 FAQ = [
     ("Contratação", [
-        ("Como recebo a proposta de orçamento?", "Envie o projeto arquitetônico pelo WhatsApp, por e-mail ou pelo formulário de contato e receba uma proposta detalhada por disciplina em até 24 horas, sem compromisso."),
+        ("Como recebo a proposta de orçamento?", "Envie o projeto arquitetônico pelo WhatsApp, por e-mail ou pelo formulário de contato e receba uma proposta detalhada por disciplina em até 1 dia útil, sem compromisso."),
         ("O atendimento é presencial ou remoto?", "100% remoto. A A12 Engenharia atende clientes em todo o Brasil por videoconferência, com entregas digitais em PDF e IFC. Não há custo de deslocamento nem de visita técnica."),
         ("Vocês trabalham em regime white label?", "Sim. Para engenheiros e escritórios que precisam subcontratar disciplinas, entregamos os projetos com a sua marca, sem interferência na sua relação com o cliente final."),
         ("Em quais estados vocês já atuaram?", "Já entregamos projetos em São Paulo, Rio de Janeiro, Minas Gerais, Santa Catarina, Rio Grande do Sul, Pará, Pernambuco e Bahia, em mais de 17 cidades, e atendemos todo o território nacional."),

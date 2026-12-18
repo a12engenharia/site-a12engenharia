@@ -7,6 +7,8 @@ from jinja2 import Environment, FileSystemLoader
 
 sys.path.insert(0, os.path.dirname(__file__))
 import conteudo as C
+import briefings, ilustracoes
+from PIL import Image
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 env = Environment(loader=FileSystemLoader(os.path.join(RAIZ, "src", "templates")), autoescape=True)
@@ -54,7 +56,7 @@ def ler_artigos():
 
 artigos = ler_artigos()
 
-comum = dict(google=C.GOOGLE, entregaveis=C.ENTREGAVEIS, base=C.BASE, empresa=C.EMPRESA, wpp=C.WPP, servicos=servicos, icones=C.ICONES, nomes_disc=NOMES_DISC,
+comum = dict(envio=C.ENVIO, google=C.GOOGLE, entregaveis=C.ENTREGAVEIS, base=C.BASE, empresa=C.EMPRESA, wpp=C.WPP, servicos=servicos, icones=C.ICONES, nomes_disc=NOMES_DISC,
              ano=hoje.year, versao=hoje.strftime("%Y%m%d"), jsonld=[])
 
 ORG = {"@context": "https://schema.org", "@type": ["ProfessionalService", "LocalBusiness"], "@id": C.BASE + "/#empresa",
@@ -93,7 +95,7 @@ def gerar(tpl, arquivo, url, titulo, descricao, sitemap=True, **extra):
 
 # ---- páginas ----
 gerar("inicio.html", "index.html", "/", "A12 Engenharia | Projetos Elétrico, Hidrossanitário e Estrutural em BIM",
-      "Projetos elétrico, hidrossanitário e estrutural em BIM, compatibilizados no mesmo modelo. Entrega em PDF e IFC, proposta em 24h e atendimento online para todo o Brasil.",
+      "Projetos elétrico, hidrossanitário e estrutural em BIM, compatibilizados no mesmo modelo. Entrega em PDF e IFC, proposta em até 1 dia útil e atendimento online para todo o Brasil.",
       menu="inicio", processo=C.PROCESSO, depoimentos=C.DEPOIMENTOS, estados=C.ESTADOS, cidades=C.CIDADES,
       ufs=C.UFS, mapa=MAPA, total_projetos=19, jsonld=[ld(ORG)])
 
@@ -138,8 +140,28 @@ gerar("faq.html", "faq.html", "/faq", "Perguntas Frequentes | A12 Engenharia",
       menu="faq", faq=C.FAQ, jsonld=[ld(faq_ld), ld(migalhas(("FAQ", "/faq")))])
 
 gerar("contato.html", "contato.html", "/contato", "Contato e Orçamento | A12 Engenharia",
-      "Peça seu orçamento pelo briefing online, com envio do projeto e proposta em até 24 horas úteis, ou fale com um engenheiro da A12 pelo WhatsApp.",
+      "Peça seu orçamento pelo briefing online, com envio do projeto e proposta em até 1 dia útil, ou fale com um engenheiro da A12 pelo WhatsApp.",
       menu="contato", sem_chamada=True, jsonld=[ld(migalhas(("Contato", "/contato")))])
+
+# ---- briefings técnicos ----
+def foto_briefing(nome):
+    """Recorte 3:1 leve da imagem do portfólio para o topo da etapa."""
+    destino = os.path.join(RAIZ, "images", "briefing", nome + ".jpg")
+    if not os.path.exists(destino):
+        os.makedirs(os.path.dirname(destino), exist_ok=True)
+        im = Image.open(os.path.join(RAIZ, "images", nome + ".jpg")).convert("RGB")
+        h = round(im.width / 3)
+        y = round((im.height - h) * briefings.CORTE.get(nome, .5))
+        im.crop((0, y, im.width, y + h)).resize((1200, 400), Image.LANCZOS).save(destino, quality=80, progressive=True)
+    return f"/images/briefing/{nome}.jpg"
+
+for b in briefings.TODOS:
+    etapas = [dict(e, foto=[foto_briefing(e["foto"][0]), e["foto"][1]]) if e.get("foto") else e for e in b["etapas"]]
+    il = {k: (f'<img src="{ilustracoes.FOTOS[k]}" alt="" loading="lazy">' if k in ilustracoes.FOTOS else ilustracoes.svg(k)) for k in briefings.usadas(b)}
+    dados = json.dumps({"tipo": b["tipo"], "nome": b["nome"], "etapas": etapas, "ilustracoes": il, "wpp": C.WPP, "zap": C.EMPRESA["tel_link"]},
+                       ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    gerar("briefing.html", b["slug"] + ".html", "/" + b["slug"], b["titulo"], b["desc"], menu="contato", sem_chamada=True, b=b, dados=dados,
+          jsonld=[ld(migalhas(("Contato", "/contato"), (b["nome"], "/" + b["slug"])))])
 
 gerar("privacidade.html", "privacidade.html", "/privacidade", "Política de Privacidade | A12 Engenharia",
       "Como a A12 Engenharia trata os dados enviados pelo site, conforme a LGPD.", sitemap=False, sem_chamada=True)

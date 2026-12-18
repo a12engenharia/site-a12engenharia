@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contato e Orçamento | A12 Engenharia</title>
-<meta name="description" content="Peça seu orçamento pelo briefing online, com envio do projeto e proposta em até 24 horas úteis, ou fale com um engenheiro da A12 pelo WhatsApp.">
+<meta name="description" content="Peça seu orçamento pelo briefing online, com envio do projeto e proposta em até 1 dia útil, ou fale com um engenheiro da A12 pelo WhatsApp.">
 <link rel="canonical" href="https://a12engenharia.com.br/contato">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -12,16 +12,17 @@
 <meta property="og:site_name" content="A12 Engenharia">
 <meta property="og:url" content="https://a12engenharia.com.br/contato">
 <meta property="og:title" content="Contato e Orçamento | A12 Engenharia">
-<meta property="og:description" content="Peça seu orçamento pelo briefing online, com envio do projeto e proposta em até 24 horas úteis, ou fale com um engenheiro da A12 pelo WhatsApp.">
+<meta property="og:description" content="Peça seu orçamento pelo briefing online, com envio do projeto e proposta em até 1 dia útil, ou fale com um engenheiro da A12 pelo WhatsApp.">
 <meta property="og:image" content="https://a12engenharia.com.br/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261212">
+<link rel="stylesheet" href="/assets/site.css?v=20261218">
 <script type="application/ld+json">{&#34;@context&#34;: &#34;https://schema.org&#34;, &#34;@type&#34;: &#34;BreadcrumbList&#34;, &#34;itemListElement&#34;: [{&#34;@type&#34;: &#34;ListItem&#34;, &#34;position&#34;: 1, &#34;name&#34;: &#34;Início&#34;, &#34;item&#34;: &#34;https://a12engenharia.com.br/&#34;}, {&#34;@type&#34;: &#34;ListItem&#34;, &#34;position&#34;: 2, &#34;name&#34;: &#34;Contato&#34;, &#34;item&#34;: &#34;https://a12engenharia.com.br/contato&#34;}]}</script>
 
+<link rel="stylesheet" href="/assets/briefing.css?v=20261218">
 </head>
 <body>
 <header class="topo">
@@ -50,7 +51,7 @@
     <nav class="trilha" aria-label="Você está em"><a href="/">Início</a> › Contato</nav>
     <span class="olho">Orçamento</span>
     <h1>Solicite seu orçamento</h1>
-    <p class="lead">Escolha como prefere: preencha o briefing online e receba a proposta em até 24 horas úteis, ou fale direto com um engenheiro pelo WhatsApp.</p>
+    <p class="lead">Escolha como prefere: preencha o briefing online e receba a proposta em até 1 dia útil, ou fale direto com um engenheiro pelo WhatsApp.</p>
   </div>
 </section>
 
@@ -63,7 +64,7 @@
         <span class="icone"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
         <h3>Briefing online</h3>
         <p>Responda algumas perguntas sobre a obra, anexe o projeto arquitetônico e envie. Leva cerca de 3 minutos.</p>
-        <ul class="lista-mini"><li>Proposta detalhada em até 24 horas úteis</li><li>Envio do projeto direto pelo site</li><li>Sem compromisso</li></ul>
+        <ul class="lista-mini"><li>Proposta detalhada em até 1 dia útil</li><li>Envio do projeto direto pelo site</li><li>Sem compromisso</li></ul>
         <span class="btn btn-azul">Preencher o briefing</span>
       </a>
       <a class="cartao caminho" href="https://api.whatsapp.com/send/?phone=5512974022062&amp;text=Ol%C3%A1%2C+vim+pelo+site+da+A12+Engenharia+e+gostaria+de+solicitar+um+or%C3%A7amento." target="_blank" rel="noopener">
@@ -114,8 +115,8 @@
           <legend>Projeto arquitetônico</legend>
           <div class="form">
             <div class="cheio">
-              <label for="arquivos">Anexe os arquivos (PDF, DWG, DXF, RVT, IFC, imagens ou ZIP)</label>
-              <label class="soltar" for="arquivos"><input id="arquivos" name="arquivos" type="file" multiple accept=".pdf,.dwg,.dxf,.rvt,.ifc,.jpg,.jpeg,.png,.zip"><strong>Clique para escolher</strong> ou arraste os arquivos aqui<small>Até 4 MB no total</small></label>
+              <label for="arquivos">Anexe os arquivos (PDF, DWG, DXF, RVT, IFC, SKP, imagens ou ZIP)</label>
+              <label class="soltar" for="arquivos"><input id="arquivos" name="arquivos" type="file" multiple accept=".pdf,.dwg,.dxf,.rvt,.ifc,.skp,.jpg,.jpeg,.png,.zip,.rar,.7z,.doc,.docx,.xls,.xlsx"><strong>Clique para escolher</strong> ou arraste os arquivos aqui<small>Até 50 MB por arquivo</small></label>
               <ul id="lista-arquivos" class="lista-arquivos"></ul>
             </div>
             <div class="cheio"><label for="link">Arquivos grandes? Cole um link (Google Drive, WeTransfer, Dropbox)</label><input id="link" name="link" type="url" placeholder="https://"></div>
@@ -134,19 +135,29 @@
       <div id="sucesso" class="sucesso" hidden>
         <span class="icone"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
         <h3>Pedido recebido!</h3>
-        <p>Obrigado. Vamos analisar o seu projeto e enviar a proposta em até 24 horas úteis, no e-mail e no WhatsApp informados.</p>
+        <p>Obrigado. Vamos analisar o seu projeto e enviar a proposta em até 1 dia útil, no e-mail e no WhatsApp informados.</p>
         <a class="btn btn-contorno" href="https://api.whatsapp.com/send/?phone=5512974022062&amp;text=Ol%C3%A1%2C+vim+pelo+site+da+A12+Engenharia+e+gostaria+de+solicitar+um+or%C3%A7amento." target="_blank" rel="noopener">Falar no WhatsApp agora</a>
       </div>
     </div>
     <aside class="caixa">
       <h3>Como funciona depois do envio</h3>
-      <ol class="mini-passos"><li>Recebemos o seu briefing e os arquivos.</li><li>Analisamos o projeto e as disciplinas pedidas.</li><li>Você recebe a proposta detalhada em até 24 horas úteis.</li></ol>
+      <ol class="mini-passos"><li>Recebemos o seu briefing e os arquivos.</li><li>Analisamos o projeto e as disciplinas pedidas.</li><li>Você recebe a proposta detalhada em até 1 dia útil.</li></ol>
       <ul class="contato-info">
         <li><small>WhatsApp</small><a href="https://api.whatsapp.com/send/?phone=5512974022062&amp;text=Ol%C3%A1%2C+vim+pelo+site+da+A12+Engenharia+e+gostaria+de+solicitar+um+or%C3%A7amento." target="_blank" rel="noopener">(12) 9.7402-2062</a></li>
         <li><small>E-mail</small><a href="mailto:contato@a12engenharia.com.br">contato@a12engenharia.com.br</a></li>
         <li><small>Horário</small><span>Seg a Qui: 9h às 18h · Sexta: 9h às 17h</span></li>
       </ul>
     </aside>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="wrap">
+    <div class="cabeca-secao"><h2>Briefings técnicos</h2><p>Já contratou o projeto ou quer adiantar os detalhes? Responda o briefing da disciplina, com imagens de cada opção.</p></div>
+    <div class="grade g2">
+      <a class="cbrief" href="/briefing-hidrossanitario"><img src="/images/briefing/projeto-ht-8.jpg" alt="" loading="lazy"><div><h3>Hidrossanitário</h3><p>Água fria e quente, esgoto, água da chuva e piscina.</p><span class="link-seta">Preencher o briefing →</span></div></a>
+      <a class="cbrief" href="/briefing-eletrico"><img src="/images/briefing/projeto-cc-10.jpg" alt="" loading="lazy"><div><h3>Elétrico</h3><p>Entrada de energia, tomadas, iluminação, fotovoltaico e automação.</p><span class="link-seta">Preencher o briefing →</span></div></a>
+    </div>
   </div>
 </section>
 
@@ -219,26 +230,28 @@ document.querySelectorAll('.filtros button').forEach(function(b){
 });
 </script>
 
+<script>window.A12_ENVIO="https://rybziuunmcxvlmxqalgr.supabase.co/functions/v1/briefing"</script><script src="/assets/envio.js?v=20261218"></script>
 <script>
 (function(){
   var f=document.getElementById('form-orcamento'),etapas=[].slice.call(f.querySelectorAll('.etapa')),barra=[].slice.call(document.querySelectorAll('.etapas-barra span'));
   var atual=0,erro=document.getElementById('erro'),bV=document.getElementById('voltar'),bA=document.getElementById('avancar'),bE=document.getElementById('enviar');
-  var inp=document.getElementById('arquivos'),lista=document.getElementById('lista-arquivos'),LIM=4*1024*1024;
+  var inp=document.getElementById('arquivos'),lista=document.getElementById('lista-arquivos');
   function mostra(i){atual=i;etapas.forEach(function(e,k){e.classList.toggle('ativa',k===i)});barra.forEach(function(b,k){b.classList.toggle('ativa',k<=i)});
     bV.hidden=i===0;bA.hidden=i===etapas.length-1;bE.hidden=i!==etapas.length-1;erro.textContent='';
     document.getElementById('briefing').scrollIntoView({behavior:'smooth'});}
   function valida(i){var ok=true;etapas[i].querySelectorAll('[required]').forEach(function(c){if(!c.checkValidity()){ok=false;c.classList.add('invalido')}else c.classList.remove('invalido')});
     if(!ok){erro.textContent='Preencha os campos obrigatórios (*) para continuar.';return false}
     if(i===1&&!f.querySelector('input[name=disciplinas]:checked')){erro.textContent='Escolha pelo menos uma disciplina.';return false}
-    if(i===2){var t=0;for(var k=0;k<inp.files.length;k++)t+=inp.files[k].size;if(t>LIM){erro.textContent='Os arquivos passam de 4 MB. Envie os maiores por link (Google Drive, WeTransfer).';return false}}
+    if(i===2){for(var k=0;k<inp.files.length;k++){var x=A12Envio.valida(inp.files[k]);if(x){erro.textContent=x;return false}}if(inp.files.length>A12Envio.MAX_ARQ){erro.textContent='Limite de '+A12Envio.MAX_ARQ+' arquivos. Junte em um ZIP.';return false}}
     return true}
   bA.onclick=function(){if(valida(atual))mostra(atual+1)};bV.onclick=function(){mostra(atual-1)};
-  inp.onchange=function(){lista.innerHTML='';var t=0;for(var k=0;k<inp.files.length;k++){var a=inp.files[k];t+=a.size;var li=document.createElement('li');li.textContent=a.name+' · '+(a.size/1048576).toFixed(1)+' MB';lista.appendChild(li)}
-    if(t>LIM){var li=document.createElement('li');li.className='alerta';li.textContent='Total acima de 4 MB: use o campo de link para os arquivos grandes.';lista.appendChild(li)}};
+  inp.onchange=function(){lista.innerHTML='';for(var k=0;k<inp.files.length;k++){var a=inp.files[k],x=A12Envio.valida(a),li=document.createElement('li');li.textContent=x||a.name+' · '+(a.size/1048576).toFixed(1).replace('.',',')+' MB';if(x)li.className='alerta';lista.appendChild(li)}};
   f.onsubmit=function(e){e.preventDefault();if(!valida(2))return;
     bE.disabled=true;bE.textContent='Enviando...';
-    fetch('/api/orcamento',{method:'POST',body:new FormData(f)}).then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(d){
-      if(d.ok){f.hidden=true;document.querySelector('.etapas-barra').hidden=true;document.getElementById('sucesso').hidden=false;document.getElementById('briefing').scrollIntoView({behavior:'smooth'});}
+    var rot=[['Contato','Empresa','empresa'],['Contato','Perfil','perfil'],['A obra','Cidade','cidade'],['A obra','Tipo de obra','tipo'],['A obra','Área (m²)','area'],['A obra','Pavimentos','pavimentos'],['A obra','Disciplinas','disciplinas'],['A obra','Etapa da arquitetura','etapa'],['A obra','Prazo desejado','prazo'],['Arquivos e observações','Link dos arquivos','link'],['Arquivos e observações','Observações','mensagem']],fd=new FormData(f);
+    var rs=rot.map(function(r){return{etapa:r[0],pergunta:r[1],resposta:fd.getAll(r[2]).join(', ')}}).filter(function(r){return r.resposta.trim()}),aq=[].map.call(inp.files,function(a){return{categoria:'Projeto',file:a}});
+    A12Envio.enviar({tipo:'orcamento',titulo:'Pedido de orçamento',contato:{nome:fd.get('nome'),email:fd.get('email'),telefone:fd.get('telefone'),local:fd.get('cidade')},respostas:rs,arquivos:aq,site:fd.get('site')},function(p){if(aq.length)bE.textContent='Enviando arquivos… '+Math.round(p*100)+'%'}).then(function(d){
+      if(d.protocolo){f.hidden=true;document.querySelector('.etapas-barra').hidden=true;document.getElementById('sucesso').hidden=false;document.getElementById('briefing').scrollIntoView({behavior:'smooth'});}
       else throw 0;
     }).catch(function(){bE.disabled=false;bE.textContent='Enviar pedido de orçamento';
       erro.innerHTML='Não conseguimos enviar agora. Tente de novo ou <a href="https://api.whatsapp.com/send/?phone=5512974022062&amp;text=Ol%C3%A1%2C+vim+pelo+site+da+A12+Engenharia+e+gostaria+de+solicitar+um+or%C3%A7amento." target="_blank" rel="noopener">fale com a gente pelo WhatsApp</a>.';});
