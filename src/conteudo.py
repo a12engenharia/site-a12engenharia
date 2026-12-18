@@ -216,9 +216,9 @@ ESTADOS = ["São Paulo", "Rio de Janeiro", "Minas Gerais", "Santa Catarina", "Ri
 UFS = ["sp", "rj", "mg", "sc", "rs", "pa", "pe", "ba", "go"]
 CIDADES = ["São José dos Campos/SP", "Jacareí/SP", "Caçapava/SP", "Monteiro Lobato/SP", "Paraibuna/SP", "Caraguatatuba/SP",
            "Ubatuba/SP", "Guarulhos/SP", "Campinas/SP", "Itatiba/SP", "Paraty/RJ", "Lagoa Santa/MG", "Manhuaçu/MG",
-           "Faxinal dos Guedes/SC", "Veranópolis/RS", "Recife/PE", "Ipirá/BA", "Goiânia/GO", "Chapecó/SC", "Igaratá/SP", "Jambeiro/SP"]
-# total de cidades com contrato no A12 Hub (inclui uma no Pará ainda sem nome confirmado)
-CIDADES_TOTAL = 22
+           "Faxinal dos Guedes/SC", "Veranópolis/RS", "Recife/PE", "Ipirá/BA", "Goiânia/GO", "Chapecó/SC", "Igaratá/SP", "Jambeiro/SP", "Belém/PA"]
+# Belém/PA está no lugar da cidade do contrato REF 0741, ainda não confirmada
+CIDADES_TOTAL = len(CIDADES)
 NUMEROS = [("2020", "", "Início da empresa"), ("19", "+", "Projetos BIM entregues"),
            (str(len(ESTADOS)), "", "Estados atendidos"), (str(CIDADES_TOTAL), "", "Cidades atendidas")]
 
