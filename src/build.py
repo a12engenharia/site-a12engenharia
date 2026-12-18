@@ -160,7 +160,7 @@ for b in briefings.TODOS:
     il = {k: (f'<img src="{ilustracoes.FOTOS[k]}" alt="" loading="lazy">' if k in ilustracoes.FOTOS else ilustracoes.svg(k)) for k in briefings.usadas(b)}
     dados = json.dumps({"tipo": b["tipo"], "nome": b["nome"], "etapas": etapas, "ilustracoes": il, "wpp": C.WPP, "zap": C.EMPRESA["tel_link"]},
                        ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    gerar("briefing.html", b["slug"] + ".html", "/" + b["slug"], b["titulo"], b["desc"], menu="contato", sem_chamada=True, b=b, dados=dados,
+    gerar("briefing.html", b["slug"] + ".html", "/" + b["slug"], b["titulo"], b["desc"], menu="contato", sem_chamada=True, b=b, dados=dados, sitemap=False, robots="noindex, nofollow",
           jsonld=[ld(migalhas(("Contato", "/contato"), (b["nome"], "/" + b["slug"])))])
 
 gerar("privacidade.html", "privacidade.html", "/privacidade", "Política de Privacidade | A12 Engenharia",
